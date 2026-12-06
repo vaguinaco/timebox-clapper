@@ -1,0 +1,41 @@
+net,ref,pin,value,footprint
+LTC,J1,1,LTC/3V3/GND input,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical
++3V3,J1,2,LTC/3V3/GND input,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical
+GND,J1,3,LTC/3V3/GND input,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical
+BNC_OUT,J2,1,BNC output,TCB:BNC_Connector_2P
+GND,J2,2,BNC output,TCB:BNC_Connector_2P
+OUT_OP,U1,1,OPA354,Package_TO_SOT_SMD:SOT-23-5
+GND,U1,2,OPA354,Package_TO_SOT_SMD:SOT-23-5
+INP,U1,3,OPA354,Package_TO_SOT_SMD:SOT-23-5
+FB,U1,4,OPA354,Package_TO_SOT_SMD:SOT-23-5
++3V3,U1,5,OPA354,Package_TO_SOT_SMD:SOT-23-5
+LTC_AC,R1,1,10k,Resistor_SMD:R_0805_2012Metric
+LTC_ATT,R1,2,10k,Resistor_SMD:R_0805_2012Metric
+LTC_ATT,R2,1,4.3k,Resistor_SMD:R_0805_2012Metric
+GND,R2,2,4.3k,Resistor_SMD:R_0805_2012Metric
+INP,R3,1,100k,Resistor_SMD:R_0805_2012Metric
+VBIAS,R3,2,100k,Resistor_SMD:R_0805_2012Metric
++3V3,R4,1,4.7k,Resistor_SMD:R_0805_2012Metric
+VBIAS,R4,2,4.7k,Resistor_SMD:R_0805_2012Metric
+VBIAS,R5,1,4.7k,Resistor_SMD:R_0805_2012Metric
+GND,R5,2,4.7k,Resistor_SMD:R_0805_2012Metric
+OUT_OP,Rf,1,100k,Resistor_SMD:R_0805_2012Metric
+FB,Rf,2,100k,Resistor_SMD:R_0805_2012Metric
+FB,Rg,1,100k,Resistor_SMD:R_0805_2012Metric
+VBIAS,Rg,2,100k,Resistor_SMD:R_0805_2012Metric
+OUT_AC,Rs,1,47R,Resistor_SMD:R_0805_2012Metric
+BNC_OUT,Rs,2,47R,Resistor_SMD:R_0805_2012Metric
+BNC_OUT,Rp,1,160R,Resistor_SMD:R_0805_2012Metric
+GND,Rp,2,160R,Resistor_SMD:R_0805_2012Metric
+LTC,C1,1,10uF,Capacitor_SMD:C_1206_3216Metric
+LTC_AC,C1,2,10uF,Capacitor_SMD:C_1206_3216Metric
+LTC_ATT,C2,1,100uF,Capacitor_THT:CP_Radial_D6.3mm_P2.50mm
+INP,C2,2,100uF,Capacitor_THT:CP_Radial_D6.3mm_P2.50mm
+VBIAS,C3,1,10uF,Capacitor_SMD:C_1206_3216Metric
+GND,C3,2,10uF,Capacitor_SMD:C_1206_3216Metric
+OUT_OP,C4,1,220uF,Capacitor_THT:CP_Radial_D6.3mm_P2.50mm
+OUT_AC,C4,2,220uF,Capacitor_THT:CP_Radial_D6.3mm_P2.50mm
++3V3,C5,1,100nF,Capacitor_SMD:C_0805_2012Metric
+GND,C5,2,100nF,Capacitor_SMD:C_0805_2012Metric
++3V3,C6,1,10uF,Capacitor_SMD:C_1206_3216Metric
+GND,C6,2,10uF,Capacitor_SMD:C_1206_3216Metric

@@ -27,6 +27,7 @@ documentación. La única validación pendiente es con hardware físico real.
 - [Renders conceptuales](#renders-conceptuales)
 - [CAD y plano mecánico](#cad-y-plano-mecánico)
 - [Esquema eléctrico](#esquema-eléctrico)
+- [KiCad: netlist y PCB](#kicad-netlist-y-pcb-base)
 - [Licencia](#licencia)
 
 ---
@@ -81,6 +82,10 @@ codigo/
 │   ├── esquema-conexiones.pdf    Hoja 1/2: alimentación, I2C y LTC
 │   ├── esquema-bnc-activa.pdf    Hoja 2/2: driver BNC 75 Ω
 │   └── conexiones-pin-a-pin.md   Tabla completa de conexiones
+├── kicad/                        Netlist y base de PCB
+│   ├── pcb/                      Placas .kicad_pcb
+│   ├── netlist/                  Netlists .net y CSV
+│   └── README.md                 Mapa de pines y limitaciones
 ├── firmware/
 │   ├── platformio.ini            Configuración de PlatformIO
 │   ├── include/
@@ -819,6 +824,14 @@ para reajustar.
 - Pinout del OPA354, cálculos de nivel y BOM de la variante activa.
 - PDFs, SVG editables y PNG de ambas hojas.
 
+### KiCad
+
+- KiCad 10.0.8; DRC con 0 infracciones en la PCB principal y en la BNC activa.
+- 32 y 29 pads sin conectar: pistas pendientes, no errores de reglas.
+- Netlist principal: 21 componentes, 14 nets, 46 nodos.
+- Netlist BNC activa: 18 componentes, 11 nets, 40 nodos.
+- `kicad/validate_netlist.py` y CSV generados y comprobados.
+
 ### Pendiente con hardware físico
 
 - Conectar cajas ESP32-C3 reales y comprobar el enganche LTC en las cámaras.
@@ -826,6 +839,9 @@ para reajustar.
 - Calibrar el nivel de salida con la cámara/grabadora definitiva.
 - Montar y validar la variante BNC (pasiva y activa 75 Ω) con el equipo real.
 - Imprimir el CAD y validar tolerancias, encaje de módulos y conectores.
+- Rutear las PCB y repetir el DRC final.
+- Integrar la PCB en la carcasa: versión de 92 × 62 mm o nuevos standoffs.
+- Verificar el orden físico de pines de los módulos reales antes de fabricar.
 
 ---
 
@@ -910,6 +926,40 @@ Incluye:
 > El esquema está contrastado con el firmware: **GPIO8 = SDA**, **GPIO9 = SCL**
 > y **GPIO3 = LTC**. La variante BNC activa sigue siendo una especificación de
 > diseño pendiente de medida física.
+
+---
+
+## KiCad: netlist y PCB base
+
+El proyecto KiCad de partida está en [`kicad/`](kicad/README.md).
+
+- **PCB principal:** 100 × 70 mm, 2 capas, 21 componentes y 14 nets.
+  [Archivo .kicad_pcb](kicad/pcb/timecode-box-main.kicad_pcb).
+- **PCB BNC activa:** 50 × 40 mm, 18 componentes y 11 nets.
+  [Archivo .kicad_pcb](kicad/pcb/timecode-box-bnc-active.kicad_pcb).
+- **Netlists KiCad:** [principal](kicad/netlist/timecode-box-main.net) ·
+  [BNC activa](kicad/netlist/timecode-box-bnc-active.net).
+- **Tablas CSV:** [principal](kicad/netlist/timecode-box-main.csv) ·
+  [BNC activa](kicad/netlist/timecode-box-bnc-active.csv).
+- **Footprints propios:** [`kicad/footprints/TCB.pretty`](kicad/footprints/TCB.pretty).
+
+![PCB principal · vista 2D](kicad/preview/pcb-main-2d.png)
+
+![PCB BNC activa · vista 3D](kicad/preview/pcb-preview-active.png)
+
+Estado:
+
+- KiCad **10.0.8**; DRC con **0 infracciones** en ambas placas.
+- 32 y 29 pads sin conectar respectivamente: son las pistas que faltan, no
+  errores geométricos.
+- Netlist principal: 21 componentes, 14 nets, 46 nodos.
+- Netlist BNC activa: 18 componentes, 11 nets, 40 nodos.
+- `validate_netlist.py` valida referencias, nets y correspondencia con el CSV.
+
+> La PCB principal de 100 × 70 mm **no encaja todavía** en el hueco interior de
+> la carcasa actual (95,2 × 65,2 mm). Es una base eléctrica de portadora; falta
+> rediseñar la bandeja/standoffs o hacer una versión de 92 × 62 mm. Tampoco hay
+> `.kicad_sch` nativo: la referencia eléctrica es el plano de `electronics/`.
 
 ---
 

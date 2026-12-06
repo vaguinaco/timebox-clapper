@@ -1,0 +1,187 @@
+# KiCad — netlist y base de PCB
+
+Proyecto de partida para llevar el Timecode Box a una PCB. Incluye dos bases:
+
+| Placa | Archivo | Tamaño | Componentes | Nets | Estado |
+| --- | --- | --- | --- | --- | --- |
+| Principal | `pcb/timecode-box-main.kicad_pcb` | 100 × 70 mm | 21 | 14 | 0 DRC · sin rutear |
+| BNC activa | `pcb/timecode-box-bnc-active.kicad_pcb` | 50 × 40 mm | 18 | 11 | 0 DRC · sin rutear |
+
+Las 32/29 conexiones pendientes que reporta DRC son los pads **sin pistas**, algo
+normal en una base sin ruteo. No hay violaciones de reglas geométricas ni de
+serigrafía.
+
+![PCB principal · vista 3D](preview/pcb-preview-main.png)
+
+![PCB principal · vista 2D](preview/pcb-main-2d.png)
+
+![PCB BNC activa · vista 3D](preview/pcb-preview-active.png)
+
+## Archivos
+
+| Archivo | Contenido |
+| --- | --- |
+| `pcb/timecode-box-main.kicad_pcb` | Base principal, 2 capas, footprints y nets asignadas |
+| `pcb/timecode-box-bnc-active.kicad_pcb` | Base del driver BNC activo 75 Ω |
+| `netlist/timecode-box-main.net` | Netlist KiCad (formato `export version E`) |
+| `netlist/timecode-box-bnc-active.net` | Netlist KiCad del driver BNC |
+| `netlist/*.csv` | Tabla net / ref / pin / valor / footprint |
+| `footprints/TCB.pretty/` | Footprints propios de los módulos |
+| `preview/` | Vistas 2D/3D y SVG de las placas |
+| `reports/` | Informes DRC de KiCad 10 |
+| `make_footprints.py` | Genera la librería `TCB.pretty` |
+| `build_main.py` | Genera netlist y PCB principal |
+| `build_active.py` | Genera netlist y PCB BNC activa |
+| `validate_netlist.py` | Comprueba sintaxis, referencias, nets y CSV |
+
+## Validación
+
+- KiCad **10.0.8**.
+- `kicad-cli pcb drc`: **0 infracciones** en ambas placas.
+- Netlist principal: 21 componentes, 14 nets, 46 nodos.
+- Netlist BNC activa: 18 componentes, 11 nets, 40 nodos.
+- `validate_netlist.py`: paréntesis, referencias, correspondencia CSV/netlist y
+  contraste de cada nodo con los pads reales de la PCB.
+- Vistas 3D generadas con `kicad-cli pcb render` y 2D con export SVG.
+
+## Cómo abrir
+
+1. Abre `pcb/timecode-box-main.kicad_pcb` directamente en KiCad 10.
+2. Las nets ya están asignadas; puedes empezar a rutear.
+3. Los footprints propios están embebidos en la placa. Para editar la librería,
+   añade `footprints/TCB.pretty` en **Preferences → Manage Footprint Libraries**
+   o usa el `fp-lib-table` del proyecto.
+4. El netlist `.net` sirve como referencia y para herramientas externas. No hay
+   un `.kicad_sch` nativo: la fuente eléctrica es
+   [`../electronics/conexiones-pin-a-pin.md`](../electronics/conexiones-pin-a-pin.md).
+
+## Mapa de pines de los módulos
+
+### J1 · ESP32-C3 SuperMini (2 × 8, 2,54 mm, filas a 15,24 mm)
+
+| Pad | Señal | Pad | Señal |
+| --- | --- | --- | --- |
+| 1 | 5V | 9 | GPIO5 |
+| 2 | GND | 10 | GPIO6 |
+| 3 | 3V3 | 11 | GPIO7 |
+| 4 | GPIO4 | 12 | GPIO8 / SDA |
+| 5 | GPIO3 / LTC | 13 | GPIO9 / SCL |
+| 6 | GPIO2 | 14 | GPIO10 |
+| 7 | GPIO1 | 15 | GPIO20 |
+| 8 | GPIO0 | 16 | GPIO21 |
+
+La numeración sigue el orden físico de la fila con el USB arriba. Verifica la
+serigrafía de tu SuperMini; hay clones con distinto orden.
+
+### J2 · DS3231
+
+| Pad | Señal |
+| --- | --- |
+| 1 | VCC |
+| 2 | GND |
+| 3 | SDA |
+| 4 | SCL |
+| 5 | SQW |
+| 6 | 32K |
+
+### J3 · OLED SSD1306
+
+| Pad | Señal |
+| --- | --- |
+| 1 | GND |
+| 2 | VCC |
+| 3 | SCL |
+| 4 | SDA |
+
+Algunos módulos OLED usan el orden `GND/VCC/SDA/SCL`. Comprueba el tuyo antes de
+conectar; el footprint es un header genérico.
+
+### J4 · TP4056
+
+| Pad | Señal |
+| --- | --- |
+| 1 | IN+ |
+| 2 | IN− |
+| 3 | B+ |
+| 4 | B− |
+| 5 | OUT+ |
+| 6 | OUT− |
+
+### Conectores
+
+| Ref. | Pin | Señal |
+| --- | --- | --- |
+| J5 LiPo | 1 / 2 | VBAT+ / VBAT− |
+| J6 Switch | 1 / 2 | +5V_TP / +5V_SW |
+| J7 TRS | 1 / 2 / 3 | TIP / RING / SLEEVE |
+| J8 BNC | 1 / 2 | Centro / Malla |
+| J9 USB 5V | 1 / 2 | USB_5V / GND |
+
+J9 es una entrada de 5 V de 2 pines. El conector USB-C real está en el módulo
+TP4056; si quieres un USB-C en la propia PCB, añade el receptáculo y sus
+resistencias CC de 5,1 kΩ.
+
+## Nets principales
+
+| Net | Uso |
+| --- | --- |
+| `GND` | Masa común |
+| `+3V3` | DS3231, OLED, decoupling y BNC activa |
+| `+5V_TP` | Salida del TP4056 antes del interruptor |
+| `+5V_SW` | Alimentación conmutada al pin 5V del ESP32 |
+| `VBAT+` / `VBAT-` | Batería al TP4056 |
+| `USB_5V` | Entrada de carga |
+| `SDA` / `SCL` | I2C |
+| `LTC` | GPIO3 |
+| `LTC_AC` | Después de C1 |
+| `LTC_OUT` | Salida TRS |
+| `LTC_AC_BNC` | Después de C2 |
+| `LTC_OUT_BNC` | Salida BNC pasiva |
+
+## Limitaciones importantes
+
+- **La PCB principal de 100 × 70 mm no encaja en la carcasa actual**: el hueco
+  interior del CAD es 95,2 × 65,2 mm. Es una base eléctrica de portadora; para
+  integrarla hay que rediseñar la bandeja/standoffs o hacer una PCB de 92 × 62 mm.
+- No hay pistas, planos de cobre ni salidas de fabricación. Es una base para
+  rutear.
+- Los footprints de los módulos son headers genéricos. Confirma el orden físico
+  de tu DS3231, OLED, TP4056 y SuperMini.
+- El BNC y el TRS de la PCB son headers de 2/3 pines; los conectores de panel se
+  cablean desde ahí.
+- El netlist es independiente del `.kicad_sch`; no se ha generado un esquema
+  nativo de KiCad. La referencia eléctrica es el plano de `electronics/`.
+- La placa BNC activa es una base de 50 × 40 mm sin taladros de montaje.
+
+## Regenerar
+
+Con KiCad 10 instalado:
+
+```powershell
+$py = "$env:LOCALAPPDATA\Programs\KiCad\10.0\bin\python.exe"
+cd kicad
+& $py make_footprints.py
+& $py build_main.py
+& $py build_active.py
+& $py validate_netlist.py
+```
+
+DRC:
+
+```powershell
+$cli = "$env:LOCALAPPDATA\Programs\KiCad\10.0\bin\kicad-cli.exe"
+& $cli pcb drc --output reports/drc-main.txt --severity-all pcb/timecode-box-main.kicad_pcb
+& $cli pcb drc --output reports/drc-active.txt --severity-all pcb/timecode-box-bnc-active.kicad_pcb
+```
+
+Vistas previas:
+
+```powershell
+& $cli pcb render --output preview/pcb-preview-main.png --width 1600 --height 1000 `
+  --side top --background opaque --quality high --rotate "-35,0,35" `
+  pcb/timecode-box-main.kicad_pcb
+& $cli pcb export svg --output preview/pcb-main.svg `
+  --layers "F.Cu,F.Silkscreen,F.Fab,Edge.Cuts" --mode-single `
+  --page-size-mode 2 --fit-page-to-board --exclude-drawing-sheet `
+  --black-and-white pcb/timecode-box-main.kicad_pcb
+```

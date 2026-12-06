@@ -1,0 +1,134 @@
+** Drc report for timecode-box-bnc-active.kicad_pcb **
+** Created on 2026-12-06T21:42:44 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 0 DRC violations **
+
+** Found 29 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(6.9125 mm, -7.0000 mm): Pad 2 [FB] of Rf on F.Cu
+    @(1.1375 mm, 0.9500 mm): Pad 4 [FB] of U1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(9.0875 mm, -7.0000 mm): Pad 1 [FB] of Rg on F.Cu
+    @(6.9125 mm, -7.0000 mm): Pad 2 [FB] of Rf on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(-2.0875 mm, -4.0000 mm): Pad 2 [VBIAS] of R3 on F.Cu
+    @(0.9125 mm, 15.0000 mm): Pad 2 [VBIAS] of R4 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(0.9125 mm, 15.0000 mm): Pad 2 [VBIAS] of R4 on F.Cu
+    @(4.0875 mm, 15.0000 mm): Pad 1 [VBIAS] of R5 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(4.0875 mm, 15.0000 mm): Pad 1 [VBIAS] of R5 on F.Cu
+    @(8.5250 mm, 15.0000 mm): Pad 1 [VBIAS] of C3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(10.9125 mm, -7.0000 mm): Pad 2 [VBIAS] of Rg on F.Cu
+    @(-2.0875 mm, -4.0000 mm): Pad 2 [VBIAS] of R3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(-3.4750 mm, 11.0000 mm): Pad 1 [+3V3] of C6 on F.Cu
+    @(-6.9500 mm, 11.0000 mm): Pad 1 [+3V3] of C5 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(-0.9125 mm, 15.0000 mm): Pad 1 [+3V3] of R4 on F.Cu
+    @(-3.4750 mm, 11.0000 mm): Pad 1 [+3V3] of C6 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(1.1375 mm, -0.9500 mm): Pad 5 [+3V3] of U1 on F.Cu
+    @(-3.4750 mm, 11.0000 mm): Pad 1 [+3V3] of C6 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(1.1375 mm, -0.9500 mm): Pad 5 [+3V3] of U1 on F.Cu
+    @(-17.0000 mm, -10.4600 mm): PTH pad 2 [+3V3] of J1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(-9.0875 mm, -9.0000 mm): Pad 2 [GND] of R2 on F.Cu
+    @(-17.0000 mm, -7.9200 mm): PTH pad 3 [GND] of J1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(-9.0875 mm, -9.0000 mm): Pad 2 [GND] of R2 on F.Cu
+    @(-1.1375 mm, 0.0000 mm): Pad 2 [GND] of U1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(-5.0500 mm, 11.0000 mm): Pad 2 [GND] of C5 on F.Cu
+    @(-0.5250 mm, 11.0000 mm): Pad 2 [GND] of C6 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(-0.5250 mm, 11.0000 mm): Pad 2 [GND] of C6 on F.Cu
+    @(-1.1375 mm, 0.0000 mm): Pad 2 [GND] of U1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(5.9125 mm, 15.0000 mm): Pad 2 [GND] of R5 on F.Cu
+    @(11.4750 mm, 15.0000 mm): Pad 2 [GND] of C3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(5.9125 mm, 15.0000 mm): Pad 2 [GND] of R5 on F.Cu
+    @(-0.5250 mm, 11.0000 mm): Pad 2 [GND] of C6 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(11.4750 mm, 15.0000 mm): Pad 2 [GND] of C3 on F.Cu
+    @(13.9125 mm, 6.0000 mm): Pad 2 [GND] of Rp on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(13.9125 mm, 6.0000 mm): Pad 2 [GND] of Rp on F.Cu
+    @(21.5400 mm, 0.0000 mm): PTH pad 2 [GND] of J2
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(-1.1375 mm, -0.9500 mm): Pad 1 [OUT_OP] of U1 on F.Cu
+    @(6.0000 mm, 8.0000 mm): PTH pad 1 [OUT_OP] of C4
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(5.0875 mm, -7.0000 mm): Pad 1 [OUT_OP] of Rf on F.Cu
+    @(-1.1375 mm, -0.9500 mm): Pad 1 [OUT_OP] of U1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(-17.0000 mm, -13.0000 mm): PTH pad 1 [LTC] of J1
+    @(-15.4750 mm, 1.0000 mm): Pad 1 [LTC] of C1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(-5.5000 mm, 6.0000 mm): PTH pad 2 [INP] of C2
+    @(-1.1375 mm, 0.9500 mm): Pad 3 [INP] of U1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(-1.1375 mm, 0.9500 mm): Pad 3 [INP] of U1 on F.Cu
+    @(-3.9125 mm, -4.0000 mm): Pad 1 [INP] of R3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(8.5000 mm, 8.0000 mm): PTH pad 2 [OUT_AC] of C4
+    @(9.0875 mm, 0.0000 mm): Pad 1 [OUT_AC] of Rs on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(10.9125 mm, 0.0000 mm): Pad 2 [BNC_OUT] of Rs on F.Cu
+    @(12.0875 mm, 6.0000 mm): Pad 1 [BNC_OUT] of Rp on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(16.4600 mm, 0.0000 mm): PTH pad 1 [BNC_OUT] of J2
+    @(10.9125 mm, 0.0000 mm): Pad 2 [BNC_OUT] of Rs on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(-14.9125 mm, -4.0000 mm): Pad 1 [LTC_AC] of R1 on F.Cu
+    @(-12.5250 mm, 1.0000 mm): Pad 2 [LTC_AC] of C1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(-13.0875 mm, -4.0000 mm): Pad 2 [LTC_ATT] of R1 on F.Cu
+    @(-8.0000 mm, 6.0000 mm): PTH pad 1 [LTC_ATT] of C2
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(-10.9125 mm, -9.0000 mm): Pad 1 [LTC_ATT] of R2 on F.Cu
+    @(-13.0875 mm, -4.0000 mm): Pad 2 [LTC_ATT] of R1 on F.Cu
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
