@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#08080a">
+  <meta name="description" content="Claqueta digital y control maestro BLE para el sistema Timecode Box.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Timecode Box · Claqueta Digital</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <span class="brand">TIMECODE BOX</span>
+        <span class="brand-sub">MASTER CLAPPER · UTC</span>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="status-chip" id="clock-chip" data-state="pending" title="Estado del reloj maestro">
+          NTP · --
+        </span>
+        <button class="chip-button" id="btn-open-ble" type="button" aria-controls="ble-drawer" aria-expanded="false">
+          <span class="conn-dot" id="ble-dot" aria-hidden="true"></span>
+          CAJAS <span class="chip-count" id="box-count">0</span>
+        </button>
+        <button class="icon-button" id="btn-fullscreen" type="button" title="Pantalla completa" aria-label="Entrar en pantalla completa">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <section class="clapper-area" aria-label="Claqueta">
+        <button class="clapper" id="clapper" type="button" aria-label="Clapar: congela el timecode dos segundos y suma un take">
+          <span class="clapper-top">
+            <span class="clapper-stripes" aria-hidden="true"></span>
+            <span class="clapper-top-label">SCENE <b id="clap-scene">12A</b> · TAKE <b id="clap-take">01</b></span>
+            <span class="clapper-notch" aria-hidden="true"></span>
+          </span>
+          <span class="clapper-body">
+            <span class="clapper-title">TIMECODE BOX</span>
+            <span class="clapper-meta" id="clapper-meta">ROLL A001 · 25 FPS</span>
+          </span>
+          <span class="clapper-press">TOCA PARA CLAPAR</span>
+        </button>
+      </section>
+
+      <section class="timecode-area" aria-label="Timecode maestro">
+        <div class="timecode-head">
+          <span class="eyebrow">MASTER TIMECODE</span>
+          <span class="hold-flag" id="hold-flag" hidden>FREEZE · 2 s</span>
+          <span class="jam-state" id="jam-state" data-state="idle">SIN CAJAS</span>
+        </div>
+
+        <div class="timecode" id="timecode" role="timer" aria-live="off">00:00:00:00</div>
+        <div class="tc-progress" aria-hidden="true"><span id="tc-progress"></span></div>
+
+        <div class="timecode-foot">
+          <span id="clock-detail">Reloj del sistema</span>
+          <span id="frame-rate-label">25.00 fps · NDF</span>
+        </div>
+
+        <div class="fps-row">
+          <span class="fps-title">FPS</span>
+          <div class="fps-options" id="fps-options" role="group" aria-label="Velocidad de fotogramas">
+            <button class="fps-button" type="button" data-fps="23.976" aria-pressed="false">23.976</button>
+            <button class="fps-button" type="button" data-fps="24" aria-pressed="false">24</button>
+            <button class="fps-button is-active" type="button" data-fps="25" aria-pressed="true">25</button>
+            <button class="fps-button" type="button" data-fps="29.97" aria-pressed="false">29.97</button>
+            <button class="fps-button" type="button" data-fps="30" aria-pressed="false">30</button>
+            <button class="fps-button" type="button" data-fps="48" aria-pressed="false">48</button>
+            <button class="fps-button" type="button" data-fps="50" aria-pressed="false">50</button>
+          </div>
+          <button class="df-switch" id="df-switch" type="button" aria-pressed="false" hidden>DF</button>
+        </div>
+      </section>
+
+      <section class="meta-grid" aria-label="Metadatos de rodaje">
+        <label class="field">
+          <span class="field-label">ROLL</span>
+          <input class="field-input" id="field-roll" type="text" value="A001" maxlength="12" autocomplete="off" spellcheck="false" autocapitalize="characters" enterkeyhint="done" aria-label="Roll">
+        </label>
+
+        <div class="field">
+          <span class="field-label">SCENE</span>
+          <div class="stepper stepper-scene">
+            <button class="step-button" type="button" data-scene-step="-1" aria-label="Escena anterior">−</button>
+            <input class="field-input step-input" id="field-scene" type="text" inputmode="numeric" value="12" maxlength="3" autocomplete="off" aria-label="Número de escena">
+            <button class="step-button" type="button" data-scene-step="1" aria-label="Escena siguiente">+</button>
+            <button class="letter-button" id="scene-letter" type="button" title="Cambiar letra de escena" aria-label="Cambiar letra de escena">
+              <span id="scene-letter-value">A</span>
+              <span class="letter-cycle" aria-hidden="true">↻</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">TAKE</span>
+          <div class="stepper">
+            <button class="step-button" type="button" data-take-step="-1" aria-label="Take anterior">−</button>
+            <input class="field-input step-input" id="field-take" type="text" inputmode="numeric" value="01" maxlength="3" autocomplete="off" aria-label="Número de take">
+            <button class="step-button" type="button" data-take-step="1" aria-label="Take siguiente">+</button>
+          </div>
+        </div>
+
+        <label class="field">
+          <span class="field-label">DATE</span>
+          <input class="field-input" id="field-date" type="date" aria-label="Fecha de rodaje">
+        </label>
+
+        <label class="field field-wide">
+          <span class="field-label">PROD / TITLE</span>
+          <input class="field-input" id="field-prod" type="text" value="" maxlength="40" autocomplete="off" spellcheck="false" placeholder="PROYECTO" aria-label="Producción o título">
+        </label>
+
+        <label class="field">
+          <span class="field-label">DIRECTOR</span>
+          <input class="field-input" id="field-director" type="text" value="" maxlength="32" autocomplete="off" spellcheck="false" placeholder="NOMBRE" aria-label="Director">
+        </label>
+
+        <label class="field">
+          <span class="field-label">DOP</span>
+          <input class="field-input" id="field-dop" type="text" value="" maxlength="32" autocomplete="off" spellcheck="false" placeholder="NOMBRE" aria-label="Director de fotografía">
+        </label>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="footer-item">
+        <span class="conn-dot" id="net-dot" aria-hidden="true"></span>
+        <span id="net-status">OFFLINE</span>
+      </span>
+      <span class="footer-item" id="wake-status">PANTALLA · --</span>
+      <span class="footer-item footer-clock" id="footer-clock">--:--:--</span>
+    </footer>
+  </div>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+  <aside class="drawer" id="ble-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <header class="drawer-head">
+      <div>
+        <span class="eyebrow">CONTROL MAESTRO</span>
+        <h2 id="drawer-title">Cajas BLE</h2>
+      </div>
+      <button class="icon-button" id="btn-close-ble" type="button" aria-label="Cerrar panel de cajas">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="drawer-body">
+      <p class="ble-alert" id="ble-alert" hidden></p>
+
+      <section class="clock-card" aria-label="Reloj maestro">
+        <div class="clock-card-main">
+          <span class="card-label">RELOJ MAESTRO · UTC</span>
+          <strong class="drawer-clock" id="drawer-clock">--:--:--</strong>
+          <span class="muted" id="drawer-clock-detail">Sin sincronizar</span>
+        </div>
+        <div class="clock-card-actions">
+          <span class="status-chip" id="drawer-clock-chip" data-state="pending">NTP · --</span>
+          <button class="ghost-button" id="btn-sync-clock" type="button">SINCRONIZAR</button>
+        </div>
+      </section>
+
+      <div class="drawer-section-head">
+        <span class="drawer-section-title">DISPOSITIVOS <span id="drawer-count">0</span></span>
+        <button class="primary-button small" id="btn-scan" type="button">ESCANEAR CAJAS</button>
+      </div>
+
+      <p class="ble-help" id="ble-help">
+        Enciende las cajas y pulsa <strong>ESCANEAR CAJAS</strong>. Chrome pedirá permiso para cada dispositivo.
+      </p>
+
+      <div class="box-list" id="box-list">
+        <p class="empty-state" id="box-empty">No hay cajas enlazadas.</p>
+      </div>
+
+      <section class="jam-card" aria-label="Sincronización de cajas">
+        <div class="jam-card-info">
+          <span class="card-label">JAM SYNC</span>
+          <strong id="jam-count">0 cajas listas</strong>
+          <span class="muted" id="jam-detail">Se enviará epoch = ahora + 2 s</span>
+        </div>
+        <button class="jam-button" id="btn-jam" type="button" disabled>JAM SYNC ALL</button>
+      </section>
+
+      <p class="ble-footnote">
+        Web Bluetooth requiere Chrome en Android y un origen seguro (HTTPS o localhost).
+        Las etiquetas se guardan en este dispositivo; el nombre viaja a la caja en cada Jam Sync.
+      </p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <p class="noscript">Esta claqueta necesita JavaScript activado.</p>
+  </noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>

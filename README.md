@@ -1,0 +1,630 @@
+# Timecode Box DIY — ESP32-C3 + BLE + LTC + Claqueta Digital
+
+Sistema completo de timecode para rodaje: varias cajas esclavas ESP32-C3 generan
+SMPTE LTC y se sincronizan por Bluetooth Low Energy desde una tablet Android que
+actúa como claqueta digital y reloj maestro.
+
+El proyecto está terminado en sus cuatro fases: firmware, protocolo BLE, PWA y
+documentación. La única validación pendiente es con hardware físico real.
+
+---
+
+## Contenido
+
+- [Características](#características)
+- [Estructura del repositorio](#estructura-del-repositorio)
+- [Hardware necesario](#hardware-necesario)
+- [Montaje y cableado](#montaje-y-cableado)
+- [Firmware](#firmware)
+- [Protocolo BLE](#protocolo-ble)
+- [Claqueta digital (PWA)](#claqueta-digital-pwa)
+- [Flujo de trabajo en rodaje](#flujo-de-trabajo-en-rodaje)
+- [Calibración del nivel LTC](#calibración-del-nivel-ltc)
+- [Solución de problemas](#solución-de-problemas)
+- [Validación realizada](#validación-realizada)
+- [Licencia](#licencia)
+
+---
+
+## Características
+
+**Cajas esclavas (ESP32-C3)**
+
+- Generación LTC por hardware RMT, sin *jitter* por las interrupciones de radio.
+- 80 bits por fotograma con modulación Bi-Phase Mark y palabra de sincronización
+  SMPTE.
+- Velocidades: 23.976, 24, 25, 29.97 (DF/NDF), 30, 48 y 50 fps. En 48/50 fps se
+  cuenta un par de fotogramas por codeword (24/25 direcciones por segundo), según
+  SMPTE ST 12-1 §12.
+- Sincronización programada (*scheduled jam-sync*): la trama `epoch` arranca en un
+  instante futuro común a todas las cajas.
+- RTC DS3231 con TCXO: mantiene la hora y el timecode aunque se desconecte la
+  tablet.
+- Servidor BLE GATT con nombre `TC-BOX-XX`, etiqueta persistente y estado en vivo.
+- OLED 128×64 con nombre, estado BLE, FPS, timecode, temperatura y LTC.
+
+**Claqueta digital (PWA)**
+
+- Timecode gigante a 60 Hz con `requestAnimationFrame`.
+- Varillas animadas, destello de un fotograma, pitido de 1 kHz, congelación de 2 s
+  y aumento automático de `TAKE`.
+- Metadatos de rodaje editables y persistentes: `ROLL`, `SCENE`, `TAKE`,
+  `PROD/TITLE`, `DIRECTOR`, `DOP` y `DATE`.
+- Reloj maestro con hora de red (varias fuentes HTTP con CORS) y corrección por
+  RTT; si no hay red, usa el reloj del sistema.
+- Panel BLE para enlazar varias cajas, renombrarlas y lanzar `JAM SYNC ALL`.
+- Pantalla completa, bloqueo de orientación y Wake Lock.
+- Instalable como PWA y funcional sin conexión gracias al service worker.
+
+---
+
+## Estructura del repositorio
+
+```text
+codigo/
+├── agents.md                     Especificación del proyecto
+├── README.md                     Este documento
+├── .gitignore
+├── firmware/
+│   ├── platformio.ini            Configuración de PlatformIO
+│   ├── include/
+│   └── src/
+│       ├── main.cpp              Arranque, bucle y Jam-Sync
+│       ├── config.h              Pines, UUIDs, tabla de FPS
+│       ├── ltc_generator.h/.cpp  Motor SMPTE LTC por RMT
+│       ├── rtc_manager.h/.cpp    DS3231
+│       ├── ble_sync.h/.cpp       Servidor GATT y protocolo
+│       └── oled_ui.h/.cpp        Interfaz OLED
+└── tablet-clapper-app/
+    ├── index.html
+    ├── styles.css
+    ├── app.js
+    ├── sw.js
+    ├── manifest.json
+    ├── package.json
+    └── icons/
+        ├── icon.svg
+        ├── icon-maskable.svg
+        ├── icon-192.png
+        ├── icon-512.png
+        └── icon-maskable-512.png
+```
+
+---
+
+## Hardware necesario
+
+Por cada caja esclava:
+
+| Elemento | Cantidad | Notas |
+| --- | --- | --- |
+| ESP32-C3 SuperMini o Zero | 1 | Placa con USB-C y antena integrada |
+| Módulo DS3231 | 1 | Imprescindible que sea DS3231 con TCXO; pila CR2032 |
+| OLED SSD1306 0.96" | 1 | I2C, 128×64, dirección `0x3C` |
+| TP4056 con protección | 1 | Módulo de carga LiPo con DW01 o equivalente |
+| Batería LiPo 3.7 V | 1 | 500–2000 mAh según autonomía |
+| Condensador 10 µF | 1 | Acoplamiento AC de la salida LTC |
+| Resistencia 470 Ω | 1 | R1 del divisor (ejemplo) |
+| Resistencia 220 Ω | 1 | R2 del divisor (ejemplo) |
+| Jack TRS 3.5 mm | 1 | Salida LTC |
+| Interruptor | 1 | Corte de batería |
+| Caja / soporte | 1 | Impresa en 3D o comercial |
+
+Además:
+
+- Tablet Android con Chrome actualizado (Web Bluetooth).
+- Cables TRS 3.5 mm para cámara/grabadora.
+- Opcional: conector BNC si la cámara usa LTC por BNC.
+
+---
+
+## Montaje y cableado
+
+### Pinout obligatorio
+
+| Señal | GPIO ESP32-C3 | Destino |
+| --- | --- | --- |
+| I2C SDA | **GPIO 8** | DS3231 SDA + OLED SDA |
+| I2C SCL | **GPIO 9** | DS3231 SCL + OLED SCL |
+| LTC OUT | **GPIO 3** | Circuito atenuador → jack 3.5 mm |
+| Alimentación | 5V / GND | Salida del TP4056 |
+
+Direcciones I2C: OLED `0x3C`, DS3231 `0x68`.
+
+### Bus I2C compartido
+
+```text
+ESP32-C3                 DS3231              OLED SSD1306
+GPIO 8  ──────────────── SDA ──────────────── SDA
+GPIO 9  ──────────────── SCL ──────────────── SCL
+3V3     ──────────────── VCC ──────────────── VCC
+GND     ──────────────── GND ──────────────── GND
+```
+
+Alimenta los módulos a **3.3 V**, no a 5 V: el ESP32-C3 no tolera 5 V en sus
+GPIO y muchas placas I2C llevan pull-ups al rail de alimentación.
+
+### Salida LTC
+
+El GPIO 3 entrega una onda cuadrada de 0–3.3 V. Hay que eliminar la componente
+continua y atenuarla hasta un nivel de línea apto para la entrada de timecode:
+
+```text
+GPIO 3 ────┤├──── R1 ────┬──── TIP (señal LTC)
+           10 µF         │
+        (polarizado:    R2
+         + hacia GPIO)   │
+                         ├──── SLEEVE (GND)
+GND ─────────────────────┘
+```
+
+- `R1 = 470 Ω`, `R2 = 220 Ω` dan aproximadamente **1.0 Vpp** en vacío y
+  **0.85 Vpp** con una carga de 600 Ω. Es un buen punto de partida.
+- Si usas un potenciómetro de 1 kΩ en lugar de R2, podrás ajustar el nivel en el
+  set con la cámara conectada.
+- Para BNC: el vivo va al punto medio del divisor y la malla a GND.
+- No conectes esta salida a una entrada de micrófono con *plug-in power* activo.
+  Usa la entrada de timecode o configura la entrada como línea.
+
+### Alimentación
+
+```text
+LiPo 3.7 V ─── B+/B− ─── TP4056 ─── OUT+/OUT− ─── 5V/GND del ESP32-C3
+USB-C ──────── IN+/IN− ─┘
+```
+
+El TP4056 entrega como máximo 4.2 V, que el regulador de la placa acepta en su
+pin `5V`. Une todas las masas. Si vas a cargar y usar la caja a la vez, usa un
+módulo TP4056 con *load sharing* o alimenta la placa por separado durante la
+carga.
+
+---
+
+## Firmware
+
+### Requisitos
+
+- [PlatformIO Core](https://docs.platformio.org/en/latest/core/installation/) o
+  la extensión PlatformIO IDE para VS Code.
+- Cable USB con datos (no solo carga).
+- Controladores USB del ESP32-C3 si el sistema no detecta el puerto.
+
+Las librerías se instalan solas desde `platformio.ini`:
+
+- Adafruit GFX Library
+- Adafruit SSD1306
+- RTClib (DS3231)
+- ArduinoJson 7.x
+
+### Compilar
+
+```bash
+cd firmware
+pio run
+```
+
+En Windows, si `pio` no está en el `PATH`:
+
+```powershell
+cd firmware
+& "$env:USERPROFILE\.platformio\penv\Scripts\pio.exe" run
+```
+
+Resultado esperado al final:
+
+```text
+RAM:   [=         ]   6.6% (used 21772 bytes from 327680 bytes)
+Flash: [=====     ]  53.4% (used 700267 bytes from 1310720 bytes)
+========================= [SUCCESS] =========================
+```
+
+### Flashear
+
+```bash
+pio run -t upload
+pio device monitor -b 115200
+```
+
+Si la placa no entra en modo descarga:
+
+1. Mantén pulsado **BOOT**.
+2. Pulsa y suelta **RESET**.
+3. Suelta **BOOT**.
+4. Repite `pio run -t upload`.
+
+Para elegir un puerto concreto:
+
+```bash
+pio device list
+pio run -t upload --upload-port COM5
+```
+
+### Primer arranque
+
+El monitor serie debe mostrar algo similar a:
+
+```text
+==============================================
+ Timecode Box - Nodo esclavo ESP32-C3
+ SMPTE LTC + DS3231 + BLE GATT + OLED
+==============================================
+[BOOT] RTC: OK
+[BOOT] OLED: OK
+[BOOT] LTC: OK
+[BOOT] Free-run LTC a 25.000 fps (hora del RTC)
+[BOOT] BLE: OK
+[BLE] Anunciando TC-BOX-3A con servicio 4fafc201-...
+[BLE] Etiqueta actual: TC-BOX-3A
+```
+
+La caja arranca en **free-run a 25 fps** tomando la hora del RTC. Si no hay RTC,
+usa el reloj interno y el timecode empieza cerca de cero hasta el primer Jam-Sync.
+La pantalla OLED muestra:
+
+- Fila superior: etiqueta, `SYNCED`/`WAIT` y FPS.
+- Centro: timecode `HH:MM:SS:FF`.
+- Fila inferior: temperatura del DS3231 y estado `LTC`.
+
+### Configuración
+
+Los valores principales están en `firmware/src/config.h`:
+
+| Constante | Valor | Uso |
+| --- | --- | --- |
+| `I2C_SDA` / `I2C_SCL` | 8 / 9 | Bus I2C |
+| `LTC_OUT_PIN` | 3 | Salida LTC |
+| `DEFAULT_FPS` | 25.0 | FPS de arranque |
+| `DEFAULT_DELAY_MS` | 2000 | Retardo por defecto del Jam-Sync |
+| `MAX_BOX_LABEL` | 23 | Longitud máxima de etiqueta (bytes) |
+| `BLE_NAME_PREFIX` | `TC-BOX-` | Prefijo del nombre anunciado |
+
+El nombre BLE se completa con el último byte de la MAC (`TC-BOX-3A`). La etiqueta
+de trabajo se guarda en NVS y sobrevive a reinicios y cortes de corriente.
+
+Para borrar también la etiqueta guardada puedes hacer un borrado completo de
+flash antes de volver a flashear:
+
+```bash
+pio run -t erase
+pio run -t upload
+```
+
+---
+
+## Protocolo BLE
+
+### UUIDs
+
+| Elemento | UUID |
+| --- | --- |
+| Servicio | `4fafc201-1fb5-459e-8fcc-c5c9c331914b` |
+| Sync (write) | `beb5483e-36e1-4688-b7f5-ea07361b26a6` |
+| Status (read/notify) | `a8b3f102-4c11-49a1-9e22-112233445566` |
+
+La PWA filtra el escaneo por el UUID del servicio. El firmware negocia un MTU
+preferido de 185 bytes y vuelve a anunciarse al desconectarse.
+
+### Paquete Jam-Sync
+
+Se escribe como texto JSON en la characteristic de sync:
+
+```json
+{
+  "epoch": 1796581825208,
+  "fps": 29.97,
+  "delay": 2000,
+  "name": "CAM A",
+  "df": true
+}
+```
+
+| Campo | Tipo | Obligatorio | Descripción |
+| --- | --- | --- | --- |
+| `epoch` | entero | Sí | Instante UTC en ms en el que debe sonar la primera trama |
+| `fps` | número | No | 23.976, 24, 25, 29.97, 30, 48 o 50; por defecto 25 |
+| `delay` | entero | No | ms desde la recepción hasta `epoch`; por defecto 2000, máximo 60000 |
+| `name` | string | No | Etiqueta de la caja; máximo 23 bytes |
+| `df` | booleano | No | Drop-frame; solo aplica a 29.97. También se acepta `dropFrame` |
+
+Semántica temporal:
+
+1. La tablet calcula `epoch = ahora + delay`.
+2. La caja descuenta el tiempo ya transcurrido desde que recibió el paquete.
+3. Programa el inicio de la trama `epoch` para ese instante futuro.
+4. Ajusta el RTC a `epoch − delay`, es decir, a la hora actual.
+5. A partir de ahí el LTC corre solo, aunque se corte el BLE.
+
+Todas las cajas que reciben el mismo `epoch` arrancan la misma trama en el mismo
+instante, con independencia de su latencia BLE individual.
+
+### Estado de la caja
+
+La characteristic de status se puede leer al conectar y se notifica a 2 Hz:
+
+```json
+{
+  "name": "CAM A",
+  "fps": 25.000,
+  "df": false,
+  "tc": "18:27:25:16",
+  "ltc": true,
+  "sync": true,
+  "temp": 32.4,
+  "rtc": true
+}
+```
+
+| Campo | Descripción |
+| --- | --- |
+| `name` | Etiqueta actual |
+| `fps` | FPS nominales |
+| `df` | Drop-frame activo |
+| `tc` | Timecode actual `HH:MM:SS:FF` |
+| `ltc` | Generador LTC en marcha |
+| `sync` | Hay una tablet conectada por BLE (no implica fase correcta) |
+| `temp` | Temperatura del DS3231 en °C |
+| `rtc` | DS3231 presente |
+
+---
+
+## Claqueta digital (PWA)
+
+### Requisitos
+
+- Android con Chrome o Edge actualizado.
+- **HTTPS** o `localhost`. Web Bluetooth, el service worker y la instalación PWA
+  no funcionan sobre `http://` en una IP de la red local.
+- Bluetooth activado y permiso de ubicación si Android lo exige para escanear.
+
+### Probar en el PC
+
+```bash
+cd tablet-clapper-app
+npm start
+```
+
+Abre `http://localhost:5173`. En `localhost` Web Bluetooth sí está disponible,
+aunque el escaneo real necesita un adaptador Bluetooth y Chrome de escritorio.
+
+### Probar en la tablet por LAN con HTTPS
+
+La forma rápida es desplegar en GitHub Pages (siempre HTTPS). Para probar en
+local sin publicar:
+
+```bash
+# Instala mkcert una sola vez
+mkcert -install
+
+cd tablet-clapper-app
+mkcert -cert-file cert.pem -key-file key.pem 192.168.1.50 localhost 127.0.0.1
+npm run start:https
+```
+
+Sustituye `192.168.1.50` por la IP del PC. Abre en la tablet:
+
+```text
+https://192.168.1.50:8443
+```
+
+La tablet debe confiar en la CA de mkcert. Copia `rootCA.pem` al dispositivo e
+instálalo como certificado de usuario/CA. Si Chrome sigue avisando, importa la CA
+en el almacén de usuario de Android. Como alternativa, usa una PWA ya publicada
+en HTTPS.
+
+### Desplegar en GitHub Pages
+
+**Opción A — repositorio solo para la PWA**
+
+1. Crea un repositorio nuevo, por ejemplo `timecode-clapper`.
+2. Sube el contenido de `tablet-clapper-app/` a la raíz del repositorio.
+3. En GitHub: **Settings → Pages → Build and deployment**.
+4. Source: **Deploy from a branch**, branch `main`, carpeta `/ (root)`.
+5. Abre `https://TU_USUARIO.github.io/timecode-clapper/` en la tablet.
+
+**Opción B — monorepo con GitHub Actions**
+
+Si publicas este repositorio completo, GitHub Pages no puede servir una subcarpeta
+directamente con "Deploy from a branch". Añade un workflow como este:
+
+```yaml
+name: Deploy PWA
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: tablet-clapper-app
+      - uses: actions/deploy-pages@v4
+```
+
+Después activa **Settings → Pages → Source: GitHub Actions**.
+
+### Instalar en la tablet
+
+1. Abre la URL HTTPS en Chrome.
+2. Menú `⋮` → **Instalar aplicación** o **Añadir a pantalla de inicio**.
+3. Ábrela desde el icono; entra en pantalla completa con el botón o la tecla `F`.
+4. Deja la tablet conectada al cargador para rodajes largos: el Wake Lock evita
+   que se apague la pantalla, pero consume batería.
+
+### Controles y atajos
+
+| Acción | Cómo |
+| --- | --- |
+| Claqueta | Toca las varillas o pulsa `Espacio` |
+| Panel BLE | Botón `CAJAS` o tecla `B` |
+| Pantalla completa | Botón o tecla `F` |
+| Jam Sync | Botón `JAM SYNC ALL` o tecla `J` |
+| Cambiar FPS | Botones `23.976` … `50` |
+| DF / NDF | Interruptor junto a 29.97 |
+| Editar metadatos | Toca cada campo |
+
+Al claquear: las varillas se cierran, se emite un destello de un fotograma y un
+pitido de 1 kHz, el timecode se congela 2 segundos y después `TAKE` sube en uno.
+La sincronización **no** se lanza automáticamente: usa `JAM SYNC ALL` cuando
+quieras reajustar las cajas.
+
+---
+
+## Flujo de trabajo en rodaje
+
+1. Enciende las cajas. La OLED debe mostrar `WAIT` y el timecode en free-run.
+2. Abre la PWA y espera a que el chip del reloj indique `NTP ±… ms` en verde. Si
+   no hay red, seguirá con el reloj del sistema.
+3. Abre el panel **CAJAS** y pulsa **ESCANEAR CAJAS**. Selecciona una caja en el
+   diálogo de Chrome y repite para cada unidad.
+4. Asigna etiquetas: `CAM A`, `CAM B`, `ZOOM H6`, etc. Se guardan en la caja y en
+   la tablet.
+5. Selecciona el FPS del rodaje y, para 29.97, DF o NDF.
+6. Rellena `ROLL`, `SCENE`, `TAKE`, `PROD/TITLE`, `DIRECTOR`, `DOP` y `DATE`.
+7. Pulsa **JAM SYNC ALL**. Verás la cuenta atrás y, en cada caja, `SYNCED` con el
+   mismo timecode.
+8. Claquea al empezar cada toma. Comprueba que la cámara muestra `EXT` o el
+   indicador de timecode externo.
+9. Repite el Jam-Sync al cambiar de hora, de batería o cada varias horas si
+   necesitas máxima precisión.
+
+El timecode maestro es la **hora UTC del día**, igual que en el firmware. A
+medianoche el contador vuelve a `00:00:00:00`. El campo `DATE` es la fecha de
+producción y no altera el timecode.
+
+---
+
+## Calibración del nivel LTC
+
+### Nivel objetivo
+
+- Valores habituales: **1.0–1.5 Vpp** en la entrada de la cámara.
+- Blackmagic Pocket acepta LTC por el canal izquierdo del jack de 3.5 mm y tolera
+  hasta unos 3 Vpp según Blackmagic; aun así, empieza bajo y sube.
+- Zoom F6 admite **0.2–5.0 Vpp** en su entrada de timecode de 4.6 kΩ.
+
+El divisor del ejemplo (`470 Ω` + `220 Ω`) entrega ~1.0 Vpp en vacío y ~0.85 Vpp
+con 600 Ω. Si tu cámara carga la línea, reduce R1 o aumenta R2 ligeramente.
+
+### Cables
+
+| Destino | Conexión |
+| --- | --- |
+| Cámara con jack 3.5 mm (BMPCC) | TIP = señal, SLEEVE = GND; el LTC va por el canal izquierdo |
+| Zoom F6 | TIP = entrada al F6, RING = salida del F6, SLEEVE = GND; para alimentar el F6 usa TIP + SLEEVE |
+| Entrada BNC | Centro = señal, malla = GND |
+
+No uses un cable de micrófono estéreo si el anillo queda flotando o conectado a
+otra cosa: en el F6 el anillo es la salida y no debe recibir señal.
+
+### Con osciloscopio
+
+1. Conecta la caja a la entrada de timecode de la cámara/grabadora.
+2. Sonda en el TIP, pinza en SLEEVE, acoplamiento **AC**, 1 MΩ.
+3. Ajusta el divisor hasta medir **1.0–1.5 Vpp** estables.
+4. Comprueba que no hay offset DC apreciable (el condensador de 10 µF lo elimina).
+5. Verifica que la forma de onda no está recortada ni deformada.
+
+### Sin osciloscopio
+
+Un multímetro en **V AC** puede servir de aproximación: para una onda cuadrada
+simétrica, `Vrms ≈ Vpp / 2`. Para 1.0 Vpp busca unos **0.5 V AC**. Muchos
+multímetros pierden precisión a 1 kHz, así que úsalo solo como orientación.
+
+### Blackmagic Pocket 4K / 6K
+
+1. En el menú de audio, pon el canal 1 en **3.5mm Left – Line** (recomendado) o
+   `3.5mm Left – Mic` si el nivel es bajo.
+2. Conecta el LTC al jack de 3.5 mm.
+3. La cámara detecta el timecode automáticamente y muestra **EXT** junto al
+   contador. No hay un menú de "jam" que activar.
+4. Ajusta el nivel hasta que `EXT` aparezca de forma estable.
+5. Graba un clip de prueba y comprueba el timecode en DaVinci Resolve.
+
+Mientras el generador está conectado, la cámara se reajusta continuamente. Al
+desconectarlo mantiene la hora varias horas, pero conviene volver a conectarlo
+para reajustar.
+
+### Zoom F6
+
+1. `MENU → TIMECODE → Mode → Ext`.
+2. Ajusta `FPS` al mismo valor que la claqueta.
+3. Conecta TIP (señal) y SLEEVE (GND) al jack **TIMECODE IN/OUT**.
+4. La pantalla debe mostrar el timecode externo y el indicador `EXT`.
+5. Si no engancha, revisa que no estés usando el anillo por error y que el nivel
+   esté dentro de 0.2–5.0 Vpp.
+
+### Verificación final
+
+- La caja y la cámara deben avanzar fotograma a fotograma sin saltos visibles.
+- Graba 30–60 s y compara el timecode del archivo con el de la tablet.
+- Si hay deriva, vuelve a hacer Jam-Sync y revisa el nivel y el FPS.
+- Si la cámara muestra el timecode pero el audio suena a pitido, es normal: el
+  LTC es audible. No lo monitors; solo se usa para incrustar metadatos.
+
+---
+
+## Solución de problemas
+
+| Síntoma | Causa probable | Solución |
+| --- | --- | --- |
+| `pio` no se reconoce | No está en el `PATH` | Usa la ruta completa `%USERPROFILE%\.platformio\penv\Scripts\pio.exe` |
+| Falla la subida | Placa no en modo descarga | Mantén BOOT, pulsa RESET, suelta BOOT y reintenta |
+| No hay monitor serie | USB de solo carga o puerto ocupado | Cambia el cable, cierra otros monitores, revisa `pio device list` |
+| OLED en blanco | Dirección o cableado I2C | Revisa `0x3C`, SDA/SCL y alimentación a 3.3 V; el firmware reintenta cada 10 s |
+| `DS3231 no detectado` | Módulo, pila o pull-ups | Revisa `0x68`, la pila CR2032 y las soldaduras; sin RTC la caja funciona pero pierde la hora |
+| No aparece `TC-BOX-XX` | BLE ocupado o filtro | Cierra el panel y vuelve a escanear; comprueba que la caja está encendida y no conectada a otro dispositivo |
+| Web Bluetooth no disponible | HTTP sin TLS o navegador no compatible | Usa HTTPS o `localhost`; Chrome/Edge en Android, no Safari |
+| `JAM SYNC` no arranca | JSON inválido, FPS no soportado o `epoch` a cero | Mira el monitor serie; usa uno de los FPS de la tabla y un `epoch` futuro |
+| La cámara no muestra `EXT` | Nivel, cable o entrada mal configurada | Ajusta el divisor, usa el canal izquierdo y selecciona Line/Mic según corresponda |
+| Timecode correcto pero sin audio | El LTC no se está grabando como audio | Es lo esperado: la cámara lo incrusta como metadato |
+| Deriva tras horas | Precisión del RTC o falta de re-jam | Vuelve a sincronizar; el DS3231 es de ±2 ppm típicos |
+| La PWA muestra una versión antigua | Service worker en caché | Recarga; si persiste, borra los datos del sitio o sube la versión de `CACHE_NAME` en `sw.js` |
+
+---
+
+## Validación realizada
+
+### Firmware
+
+- Compilación limpia y recompilación final para `esp32-c3-devkitm-1` con la
+  plataforma `espressif32` 9.0.0 y Arduino-ESP32 4.0.0: **SUCCESS**.
+- Memoria final: **RAM 6.6 %** (21.772 / 327.680 bytes) y **Flash 53.4 %**
+  (700.267 / 1.310.720 bytes).
+- Sin errores ni avisos de compilación.
+- LTC validado por lógica: 80 bits, sync SMPTE, FPS soportados, drop-frame y
+  conteo por pares en 48/50.
+
+### PWA
+
+- `node --check app.js` y `node --check sw.js`: correctos.
+- `manifest.json` y `package.json`: JSON válido; manifest sin errores de
+  instalación.
+- 46 comprobaciones de timecode, incluida la consistencia completa de 24 h en
+  29.97 DF (1.296 saltos drop-frame, sin pasos inválidos).
+- Chrome headless: sin excepciones ni errores de consola en uso online.
+- Claqueta: destello de ~18 ms (un fotograma a 60 Hz), pitido de 1 kHz,
+  congelación de 2 s y `TAKE +1`.
+- Layout sin desbordamiento en 1280×800, 1366×768, 1024×600 y 800×1280.
+- Service worker v5: 10 recursos en caché, recarga offline correcta.
+- Flujo BLE simulado con dos cajas: escaneo, conexión, notificaciones, etiquetas
+  persistentes, desconexión y Jam-Sync con `epoch` común y `delay 2000`.
+
+### Pendiente con hardware físico
+
+- Conectar cajas ESP32-C3 reales y comprobar el enganche LTC en las cámaras.
+- Instalar la PWA por HTTPS en la tablet Android y probar el escaneo BLE real.
+- Calibrar el nivel de salida con la cámara/grabadora definitiva.
+
+---
+
+## Licencia
+
+MIT. Puedes usar, modificar y distribuir el proyecto citando la fuente.

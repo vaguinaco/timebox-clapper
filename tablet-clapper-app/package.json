@@ -1,0 +1,19 @@
+{
+  "name": "timecode-clapper-app",
+  "version": "0.3.0",
+  "private": true,
+  "description": "PWA de claqueta digital y control maestro BLE para el sistema Timecode Box",
+  "scripts": {
+    "start": "npx --yes serve . --listen 5173",
+    "start:https": "npx --yes http-server . -p 8443 -S"
+  },
+  "keywords": [
+    "timecode",
+    "ltc",
+    "clapper",
+    "pwa",
+    "bluetooth",
+    "filmmaking"
+  ],
+  "license": "MIT"
+}

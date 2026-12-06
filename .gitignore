@@ -1,0 +1,16 @@
+# PlatformIO
+firmware/.pio/
+.pio/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Certificados locales (HTTPS para pruebas)
+tablet-clapper-app/certs/
+*.pem
+*.key
