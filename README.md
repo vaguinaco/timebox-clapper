@@ -86,6 +86,7 @@ codigo/
 ├── kicad/                        Netlist y PCB ruteada
 │   ├── pcb/                      Placas .kicad_pcb
 │   ├── netlist/                  Netlists .net y CSV
+│   ├── fabrication/              Gerbers, drill, STEP, BOM y CPL
 │   └── README.md                 Mapa de pines y limitaciones
 ├── firmware/
 │   ├── platformio.ini            Configuración de PlatformIO
@@ -841,7 +842,7 @@ para reajustar.
 - Calibrar el nivel de salida con la cámara/grabadora definitiva.
 - Montar y validar la variante BNC (pasiva y activa 75 Ω) con el equipo real.
 - Imprimir el CAD y validar tolerancias, encaje de módulos y conectores.
-- Generar Gerbers/STEP y revisar el ruteo con el fabricante de PCB.
+- Revisar el paquete Gerber/STEP con el fabricante antes de pedir la PCB.
 - Verificar el orden físico de pines de los módulos reales antes de fabricar.
 
 ---
@@ -962,6 +963,11 @@ El proyecto KiCad está en [`kicad/`](kicad/README.md).
 - **Tablas CSV:** [principal](kicad/netlist/timecode-box-main.csv) ·
   [BNC activa](kicad/netlist/timecode-box-bnc-active.csv).
 - **Footprints propios:** [`kicad/footprints/TCB.pretty`](kicad/footprints/TCB.pretty).
+- **Fabricación:** [Gerbers + drill](kicad/fabrication/timecode-box-main-gerbers.zip) ·
+  [STEP](kicad/fabrication/step/timecode-box-main.step) ·
+  [BOM](kicad/fabrication/BOM.csv) ·
+  [CPL SMD](kicad/fabrication/assembly/timecode-box-main-pos-smd.csv) ·
+  [chequeo de reglas](kicad/fabrication/manufacturing-check.txt).
 
 ![PCB principal ruteada · vista 2D](kicad/preview/pcb-main-routed-2d.png)
 
@@ -977,6 +983,9 @@ Estado:
 - Netlist BNC activa: 18 componentes, 11 nets, 40 nodos.
 - `validate_netlist.py` valida referencias, nets y correspondencia con el CSV y
   con los pads reales de la PCB.
+- Reglas de fabricante: pista/espacio 0,20 mm, vía 0,60/0,30 mm, anillo 0,15 mm,
+  taladro a taladro 1,20 mm y margen al borde 0,50 mm. **OK** para 2 capas
+  estándar.
 
 > La PCB principal de 92 × 62 mm encaja en la nueva carcasa
 > [`cad/carrier/`](cad/carrier/README.md). No hay `.kicad_sch` nativo: la

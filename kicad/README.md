@@ -30,12 +30,15 @@ son las pistas que faltan, no violaciones de reglas.
 | `netlist/*.csv` | Tabla net / ref / pin / valor / footprint |
 | `footprints/TCB.pretty/` | Footprints propios de los módulos |
 | `preview/` | Vistas 2D/3D y SVG de las placas |
+| `fabrication/` | Gerbers, drill, STEP, BOM, CPL e IPC-356 |
 | `reports/drc-main-routed.txt` | DRC de la PCB principal ruteada |
 | `reports/drc-active.txt` | DRC de la base BNC activa |
 | `make_footprints.py` | Genera la librería `TCB.pretty` |
 | `build_main.py` | Genera netlist y PCB principal |
 | `build_active.py` | Genera netlist y PCB BNC activa |
 | `route_main.py` | Exporta DSN e importa la sesión SES de Freerouting |
+| `design_check.py` / `fab_check.py` | Chequeos de pistas, vías, anillos y taladros |
+| `make_bom.py` | Genera `fabrication/BOM.csv` |
 | `validate_netlist.py` | Comprueba sintaxis, referencias, nets y CSV |
 
 ## Validación
@@ -50,6 +53,30 @@ son las pistas que faltan, no violaciones de reglas.
 - `validate_netlist.py`: paréntesis, referencias, correspondencia CSV/netlist y
   contraste de cada nodo con los pads reales de la PCB.
 - Vistas 3D generadas con `kicad-cli pcb render` y 2D con export SVG.
+
+## Fabricación
+
+Paquete en [`fabrication/`](fabrication/README.md):
+
+- [Gerbers + drill + job](fabrication/timecode-box-main-gerbers.zip).
+- [STEP](fabrication/step/timecode-box-main.step).
+- [BOM](fabrication/BOM.csv) · [CPL SMD](fabrication/assembly/timecode-box-main-pos-smd.csv) ·
+  [IPC-356](fabrication/assembly/timecode-box-main.ipc356) ·
+  [chequeo de reglas](fabrication/manufacturing-check.txt).
+
+Chequeo contra reglas estándar JLCPCB/PCBWay:
+
+| Regla | Real | Mínimo |
+| --- | --- | --- |
+| Pista / espacio | 0,20 mm | 0,15 mm |
+| Vía / taladro | 0,60 / 0,30 mm | 0,60 / 0,30 mm |
+| Anillo de vía | 0,15 mm | 0,13 mm |
+| Taladro de pad | 0,80 mm | 0,30 mm |
+| Anillo de pad | 0,20 mm | 0,13 mm |
+| Taladro a taladro | 1,20 mm | 0,50 mm |
+| Margen al borde | 0,50 mm | 0,30 mm |
+
+**Resultado: OK.** El `.gbrjob` está en HASL, revisión A.
 
 ## Cómo abrir
 
@@ -150,8 +177,10 @@ resistencias CC de 5,1 kΩ.
 
 - La PCB principal de **92 × 62 mm** encaja en la nueva carcasa carrier de
   [`cad/carrier/`](../cad/carrier/README.md), con 3 standoffs M3.
-- El ruteo está hecho, pero no hay planos de cobre ni salidas de fabricación
-  (Gerbers/STEP) generadas todavía.
+- El ruteo y el paquete de fabricación están generados; revisa la vista previa
+  Gerber del fabricante antes de confirmar el pedido.
+- El CPL está referido al origen de la PCB; para un servicio de ensamblaje hay
+  que desplazar el origen al vértice inferior izquierdo.
 - Los footprints de los módulos son headers genéricos. Confirma el orden físico
   de tu DS3231, OLED, TP4056 y SuperMini.
 - El BNC y el TRS de la PCB son headers de 2/3 pines; los conectores de panel se
