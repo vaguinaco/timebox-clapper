@@ -1,5 +1,8 @@
 # CAD y plano mecánico — Timecode Box
 
+> Esta es la variante para **módulos montados en la bandeja**. Para la PCB
+> portadora de 92 × 62 mm, usa [`carrier/README.md`](carrier/README.md).
+
 Carcasa de referencia para el nodo esclavo ESP32-C3, diseñada para imprimir en
 PETG o ABS y montar con insertos térmicos M3.
 

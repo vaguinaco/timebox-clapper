@@ -32,48 +32,47 @@ NETS = [
 
 COMPONENTS = [
     # ref, value, lib, footprint, x, y, angle, pad->net
-    ("J1", "ESP32-C3 SuperMini", "TCB", "ESP32-C3_SuperMini", 25, -12, 0, {
+    ("J1", "ESP32-C3 SuperMini", "TCB", "ESP32-C3_SuperMini", 24, -11, 0, {
         "1": "+5V_SW", "2": "GND", "3": "+3V3", "5": "LTC", "12": "SDA", "13": "SCL",
     }),
-    ("J2", "DS3231 RTC", "TCB", "DS3231_Module", -22, 18, 0, {
+    ("J2", "DS3231 RTC", "TCB", "DS3231_Module", -20, 17, 0, {
         "1": "+3V3", "2": "GND", "3": "SDA", "4": "SCL",
     }),
-    ("J3", "OLED SSD1306", "TCB", "OLED_SSD1306_4P", -25, -15, 0, {
+    ("J3", "OLED header", "Connector_PinHeader_2.54mm", "PinHeader_1x04_P2.54mm_Vertical", -25, -15, 0, {
         "1": "GND", "2": "+3V3", "3": "SCL", "4": "SDA",
     }),
-    ("J4", "TP4056", "TCB", "TP4056_Module", 25, 18, 0, {
+    ("J4", "TP4056", "TCB", "TP4056_Module", 22, 17, 0, {
         "1": "USB_5V", "2": "GND", "3": "VBAT+", "4": "VBAT-", "5": "+5V_TP", "6": "GND",
     }),
-    ("J5", "LiPo 3.7V", "TCB", "LiPo_JST_PH_2P", -45, -8, 0, {
+    ("J5", "LiPo 3.7V", "TCB", "LiPo_JST_PH_2P", -41, -8, 0, {
         "1": "VBAT+", "2": "VBAT-",
     }),
-    ("J6", "Power switch", "TCB", "Switch_2P", 0, -31, 0, {
+    ("J6", "Power switch", "TCB", "Switch_2P", -10, -27.5, 0, {
         "1": "+5V_TP", "2": "+5V_SW",
     }),
-    ("J7", "TRS LTC out", "TCB", "TRS_Jack_3P", 42, 0, 0, {
+    ("J7", "TRS LTC out", "TCB", "TRS_Jack_3P", 41, 3.5, 0, {
         "1": "LTC_OUT", "3": "GND",
     }),
-    ("J8", "BNC LTC out", "TCB", "BNC_Connector_2P", 45, 12, 0, {
+    ("J8", "BNC LTC out", "TCB", "BNC_Connector_2P", 41, 18, 0, {
         "1": "LTC_OUT_BNC", "2": "GND",
     }),
-    ("J9", "USB 5V input", "Connector_PinHeader_2.54mm", "PinHeader_1x02_P2.54mm_Vertical", 5, 25, 0, {
+    ("J9", "USB 5V input", "Connector_PinHeader_2.54mm", "PinHeader_1x02_P2.54mm_Vertical", 5, 29, 180, {
         "1": "USB_5V", "2": "GND",
     }),
-    ("R1", "470R", "Resistor_SMD", "R_0805_2012Metric", 31, 4, 0, {"1": "LTC", "2": "LTC_AC"}),
-    ("R2", "220R", "Resistor_SMD", "R_0805_2012Metric", 35, 4, 0, {"1": "LTC_OUT", "2": "GND"}),
-    ("C1", "10uF", "Capacitor_SMD", "C_1206_3216Metric", 31, 0, 0, {"1": "LTC", "2": "LTC_AC"}),
-    ("R3", "470R", "Resistor_SMD", "R_0805_2012Metric", 8, 4, 0, {"1": "LTC", "2": "LTC_AC_BNC"}),
-    ("R4", "220R", "Resistor_SMD", "R_0805_2012Metric", 12, 4, 0, {"1": "LTC_OUT_BNC", "2": "GND"}),
-    ("C2", "10uF", "Capacitor_SMD", "C_1206_3216Metric", 8, 0, 0, {"1": "LTC", "2": "LTC_AC_BNC"}),
+    ("R1", "470R", "Resistor_SMD", "R_0805_2012Metric", 24, 3, 0, {"1": "LTC", "2": "LTC_AC"}),
+    ("R2", "220R", "Resistor_SMD", "R_0805_2012Metric", 28, 3, 0, {"1": "LTC_OUT", "2": "GND"}),
+    ("C1", "10uF", "Capacitor_SMD", "C_1206_3216Metric", 24, 0, 0, {"1": "LTC", "2": "LTC_AC"}),
+    ("R3", "470R", "Resistor_SMD", "R_0805_2012Metric", 20, 3, 0, {"1": "LTC", "2": "LTC_AC_BNC"}),
+    ("R4", "220R", "Resistor_SMD", "R_0805_2012Metric", 20, 6, 0, {"1": "LTC_OUT_BNC", "2": "GND"}),
+    ("C2", "10uF", "Capacitor_SMD", "C_1206_3216Metric", 30, 0, 0, {"1": "LTC", "2": "LTC_AC_BNC"}),
     ("C3", "10uF", "Capacitor_SMD", "C_1206_3216Metric", 8, -25, 0, {"1": "+3V3", "2": "GND"}),
     ("C4", "100nF", "Capacitor_SMD", "C_0805_2012Metric", 12, -25, 0, {"1": "+3V3", "2": "GND"}),
 ]
 
 MOUNTING = [
-    ("H1", 45, 30),
-    ("H2", -45, 30),
-    ("H3", 45, -30),
-    ("H4", -45, -30),
+    ("H1", -36, -22),
+    ("H2", 36, -22),
+    ("H4", 0, -27.5),
 ]
 
 
@@ -106,7 +105,7 @@ def build_pcb():
         fp.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(x), pcbnew.FromMM(y)))
         if angle:
             fp.SetOrientationDegrees(angle)
-        if ref[0] in ("R", "C"):
+        if ref[0] in ("R", "C") or ref in ("J4", "J9"):
             fp.Reference().SetVisible(False)
             fp.Value().SetVisible(False)
         board.Add(fp)
@@ -122,8 +121,8 @@ def build_pcb():
         fp.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(x), pcbnew.FromMM(y)))
         board.Add(fp)
 
-    # Contorno 100 x 70 mm
-    corners = [(-50, -35), (50, -35), (50, 35), (-50, 35), (-50, -35)]
+    # Contorno 92 x 62 mm
+    corners = [(-46, -31), (46, -31), (46, 31), (-46, 31), (-46, -31)]
     for (x1, y1), (x2, y2) in zip(corners, corners[1:]):
         shape = pcbnew.PCB_SHAPE(board)
         shape.SetShape(pcbnew.SHAPE_T_SEGMENT)

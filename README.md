@@ -27,7 +27,7 @@ documentación. La única validación pendiente es con hardware físico real.
 - [Renders conceptuales](#renders-conceptuales)
 - [CAD y plano mecánico](#cad-y-plano-mecánico)
 - [Esquema eléctrico](#esquema-eléctrico)
-- [KiCad: netlist y PCB](#kicad-netlist-y-pcb-base)
+- [KiCad: netlist y PCB ruteada](#kicad-netlist-y-pcb-ruteada)
 - [Licencia](#licencia)
 
 ---
@@ -74,15 +74,16 @@ codigo/
 ├── .gitignore
 ├── docs/                         Renders conceptuales
 ├── cad/                          CAD paramétrico, STL y plano mecánico
-│   ├── build.js                  Fuente paramétrica Manifold
+│   ├── build.js                  Fuente paramétrica Manifold (módulos)
 │   ├── stl/                      Carcasa inferior y tapa
 │   ├── plano-mecanico.pdf        Plano A3 1:1
+│   ├── carrier/                  Variante para PCB de 92 × 62
 │   └── README.md                 Notas de impresión y montaje
 ├── electronics/                  Esquema eléctrico y conexiones
 │   ├── esquema-conexiones.pdf    Hoja 1/2: alimentación, I2C y LTC
 │   ├── esquema-bnc-activa.pdf    Hoja 2/2: driver BNC 75 Ω
 │   └── conexiones-pin-a-pin.md   Tabla completa de conexiones
-├── kicad/                        Netlist y base de PCB
+├── kicad/                        Netlist y PCB ruteada
 │   ├── pcb/                      Placas .kicad_pcb
 │   ├── netlist/                  Netlists .net y CSV
 │   └── README.md                 Mapa de pines y limitaciones
@@ -827,8 +828,9 @@ para reajustar.
 ### KiCad
 
 - KiCad 10.0.8; DRC con 0 infracciones en la PCB principal y en la BNC activa.
-- 32 y 29 pads sin conectar: pistas pendientes, no errores de reglas.
-- Netlist principal: 21 componentes, 14 nets, 46 nodos.
+- PCB principal ruteada: **0 pads sin conectar**.
+- PCB BNC activa: 29 pads sin pistas (base sin rutear).
+- Netlist principal: 20 componentes, 14 nets, 46 nodos.
 - Netlist BNC activa: 18 componentes, 11 nets, 40 nodos.
 - `kicad/validate_netlist.py` y CSV generados y comprobados.
 
@@ -839,8 +841,7 @@ para reajustar.
 - Calibrar el nivel de salida con la cámara/grabadora definitiva.
 - Montar y validar la variante BNC (pasiva y activa 75 Ω) con el equipo real.
 - Imprimir el CAD y validar tolerancias, encaje de módulos y conectores.
-- Rutear las PCB y repetir el DRC final.
-- Integrar la PCB en la carcasa: versión de 92 × 62 mm o nuevos standoffs.
+- Generar Gerbers/STEP y revisar el ruteo con el fabricante de PCB.
 - Verificar el orden físico de pines de los módulos reales antes de fabricar.
 
 ---
@@ -848,8 +849,8 @@ para reajustar.
 ## Renders conceptuales
 
 Imágenes orientativas del montaje. Los renders usan una carcasa aproximada de
-95 × 62 × 28 mm; el CAD definitivo está en la sección siguiente y mide
-100 × 70 × 34 mm.
+95 × 62 × 28 mm. Hay dos CAD: la variante de módulos (100 × 70 × 34 mm) y la
+variante carrier para PCB de 92 × 62 mm (100 × 70 × 40 mm).
 
 ### Vista exterior
 
@@ -893,6 +894,25 @@ El plano está a escala 1:1, con notas de impresión y lista de piezas.
 > tolerancias de tus módulos y conectores concretos antes de fabricar varias
 > unidades.
 
+### Variante carrier 92 × 62 mm
+
+Carcasa rediseñada para la PCB portadora ruteada:
+
+- **Dimensiones:** 100 × 70 × 40 mm.
+- **PCB:** 92 × 62 mm apoyada a 13,4 mm, con 3 standoffs M3.
+- **Batería:** LiPo 50 × 34 × 10 mm bajo la PCB.
+- **Archivos:** [STL base](cad/carrier/stl/timecode-box-base.stl) ·
+  [STL tapa](cad/carrier/stl/timecode-box-lid.stl) ·
+  [plano PDF](cad/carrier/plano-mecanico.pdf) ·
+  [README](cad/carrier/README.md).
+
+![Carcasa carrier · plano A3](cad/carrier/plano-mecanico.png)
+
+![Carcasa carrier · vista base](cad/carrier/preview-base.png)
+
+Validación: base 5.408 triángulos y 50,25 cm³; tapa 3.504 triángulos y
+16,57 cm³; 0 aristas abiertas y 0 no-manifold en ambas.
+
 ---
 
 ## Esquema eléctrico
@@ -929,13 +949,13 @@ Incluye:
 
 ---
 
-## KiCad: netlist y PCB base
+## KiCad: netlist y PCB ruteada
 
-El proyecto KiCad de partida está en [`kicad/`](kicad/README.md).
+El proyecto KiCad está en [`kicad/`](kicad/README.md).
 
-- **PCB principal:** 100 × 70 mm, 2 capas, 21 componentes y 14 nets.
+- **PCB principal:** 92 × 62 mm, 2 capas, 20 componentes, 14 nets y **ruteada**.
   [Archivo .kicad_pcb](kicad/pcb/timecode-box-main.kicad_pcb).
-- **PCB BNC activa:** 50 × 40 mm, 18 componentes y 11 nets.
+- **PCB BNC activa:** 50 × 40 mm, 18 componentes y 11 nets, sin rutear.
   [Archivo .kicad_pcb](kicad/pcb/timecode-box-bnc-active.kicad_pcb).
 - **Netlists KiCad:** [principal](kicad/netlist/timecode-box-main.net) ·
   [BNC activa](kicad/netlist/timecode-box-bnc-active.net).
@@ -943,23 +963,24 @@ El proyecto KiCad de partida está en [`kicad/`](kicad/README.md).
   [BNC activa](kicad/netlist/timecode-box-bnc-active.csv).
 - **Footprints propios:** [`kicad/footprints/TCB.pretty`](kicad/footprints/TCB.pretty).
 
-![PCB principal · vista 2D](kicad/preview/pcb-main-2d.png)
+![PCB principal ruteada · vista 2D](kicad/preview/pcb-main-routed-2d.png)
 
 ![PCB BNC activa · vista 3D](kicad/preview/pcb-preview-active.png)
 
 Estado:
 
 - KiCad **10.0.8**; DRC con **0 infracciones** en ambas placas.
-- 32 y 29 pads sin conectar respectivamente: son las pistas que faltan, no
-  errores geométricos.
-- Netlist principal: 21 componentes, 14 nets, 46 nodos.
+- PCB principal: **0 pads sin conectar**; ruteada con Freerouting.
+- PCB principal: 124 pistas y 5 vías; 92 × 62 mm.
+- PCB BNC activa: 29 pads sin pistas; es una base sin rutear.
+- Netlist principal: 20 componentes, 14 nets, 46 nodos.
 - Netlist BNC activa: 18 componentes, 11 nets, 40 nodos.
-- `validate_netlist.py` valida referencias, nets y correspondencia con el CSV.
+- `validate_netlist.py` valida referencias, nets y correspondencia con el CSV y
+  con los pads reales de la PCB.
 
-> La PCB principal de 100 × 70 mm **no encaja todavía** en el hueco interior de
-> la carcasa actual (95,2 × 65,2 mm). Es una base eléctrica de portadora; falta
-> rediseñar la bandeja/standoffs o hacer una versión de 92 × 62 mm. Tampoco hay
-> `.kicad_sch` nativo: la referencia eléctrica es el plano de `electronics/`.
+> La PCB principal de 92 × 62 mm encaja en la nueva carcasa
+> [`cad/carrier/`](cad/carrier/README.md). No hay `.kicad_sch` nativo: la
+> referencia eléctrica es el plano de `electronics/`.
 
 ---
 

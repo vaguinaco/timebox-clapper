@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<style>@page { size: A3 landscape; margin: 0; } 
+.frame { fill:none; stroke:#111; stroke-width:0.7; }
+.frame-thin { fill:none; stroke:#111; stroke-width:0.25; }
+.edge { fill:none; stroke:#111; stroke-width:0.45; stroke-linecap:round; stroke-linejoin:round; }
+.hidden { fill:none; stroke:#555; stroke-width:0.25; stroke-dasharray:1.5 1.2; }
+.module { fill:#f2f2ee; stroke:#333; stroke-width:0.3; }
+.dim { fill:none; stroke:#111; stroke-width:0.2; }
+.thin { fill:none; stroke:#777; stroke-width:0.15; }
+.title { fill:#111; font-family:"Segoe UI",Arial,sans-serif; font-weight:700; }
+.txt { fill:#111; font-family:"Segoe UI",Arial,sans-serif; }
+.small { fill:#111; font-family:"Segoe UI",Arial,sans-serif; }
+.note { fill:#222; font-family:"Segoe UI",Arial,sans-serif; }
+</style>
+<rect width="420" height="297" fill="#fff"/>
+<rect x="10" y="10" width="400" height="277" rx="0" class="frame"/>
+<rect x="12" y="12" width="396" height="273" rx="0" class="frame-thin"/>
+<text x="20" y="26" font-size="4.8" text-anchor="start" class="title">CARCASA CARRIER · PCB 92 × 62 mm</text>
+<text x="25" y="36" font-size="3.8" text-anchor="start" class="title">1 · TAPA — VISTA EXTERIOR</text>
+<rect x="25" y="40" width="100" height="70" rx="4" class="edge"/>
+<rect x="27.65" y="42.65" width="94.7" height="64.7" rx="3.75" class="hidden"/>
+<rect x="54" y="57.25" width="26" height="19.5" rx="0.6" class="edge"/>
+<text x="67" y="66" font-size="2.2" text-anchor="middle" class="small">VENTANA OLED</text>
+<text x="67" y="69.2" font-size="2" text-anchor="middle" class="small">26 × 19,5</text>
+<circle cx="33" cy="48" r="1.7" class="edge"/>
+<circle cx="33" cy="48" r="3.1" class="hidden"/>
+<circle cx="117" cy="48" r="1.7" class="edge"/>
+<circle cx="117" cy="48" r="3.1" class="hidden"/>
+<circle cx="33" cy="102" r="1.7" class="edge"/>
+<circle cx="33" cy="102" r="3.1" class="hidden"/>
+<circle cx="117" cy="102" r="1.7" class="edge"/>
+<circle cx="117" cy="102" r="3.1" class="hidden"/>
+<line x1="25" y1="110" x2="25" y2="129" class="dim"/>
+<line x1="125" y1="110" x2="125" y2="129" class="dim"/>
+<line x1="25" y1="127" x2="125" y2="127" class="dim"/>
+<line x1="25" y1="127" x2="26.2" y2="126.35" class="dim"/>
+<line x1="25" y1="127" x2="26.2" y2="127.65" class="dim"/>
+<line x1="125" y1="127" x2="123.8" y2="126.35" class="dim"/>
+<line x1="125" y1="127" x2="123.8" y2="127.65" class="dim"/>
+<text x="75" y="125.8" font-size="2.4" text-anchor="middle" class="txt">100</text>
+<line x1="33" y1="102" x2="33" y2="121" class="dim"/>
+<line x1="117" y1="102" x2="117" y2="121" class="dim"/>
+<line x1="33" y1="119" x2="117" y2="119" class="dim"/>
+<line x1="33" y1="119" x2="34.2" y2="118.35" class="dim"/>
+<line x1="33" y1="119" x2="34.2" y2="119.65" class="dim"/>
+<line x1="117" y1="119" x2="115.8" y2="118.35" class="dim"/>
+<line x1="117" y1="119" x2="115.8" y2="119.65" class="dim"/>
+<text x="75" y="117.8" font-size="2.4" text-anchor="middle" class="txt">84</text>
+<line x1="25" y1="40" x2="13" y2="40" class="dim"/>
+<line x1="25" y1="110" x2="13" y2="110" class="dim"/>
+<line x1="15" y1="40" x2="15" y2="110" class="dim"/>
+<line x1="15" y1="40" x2="14.35" y2="41.2" class="dim"/>
+<line x1="15" y1="40" x2="15.65" y2="41.2" class="dim"/>
+<line x1="15" y1="110" x2="14.35" y2="108.8" class="dim"/>
+<line x1="15" y1="110" x2="15.65" y2="108.8" class="dim"/>
+<text x="13.8" y="75" font-size="2.4" text-anchor="middle" class="txt" transform="rotate(-90 13.8 75)">70</text>
+<line x1="117" y1="48" x2="134" y2="48" class="dim"/>
+<line x1="117" y1="102" x2="134" y2="102" class="dim"/>
+<line x1="132" y1="48" x2="132" y2="102" class="dim"/>
+<line x1="132" y1="48" x2="131.35" y2="49.2" class="dim"/>
+<line x1="132" y1="48" x2="132.65" y2="49.2" class="dim"/>
+<line x1="132" y1="102" x2="131.35" y2="100.8" class="dim"/>
+<line x1="132" y1="102" x2="132.65" y2="100.8" class="dim"/>
+<text x="130.8" y="75" font-size="2.4" text-anchor="middle" class="txt" transform="rotate(-90 130.8 75)">54</text>
+<line x1="54" y1="57.25" x2="54" y2="50" class="dim"/>
+<line x1="80" y1="57.25" x2="80" y2="50" class="dim"/>
+<line x1="54" y1="52" x2="80" y2="52" class="dim"/>
+<line x1="54" y1="52" x2="55.2" y2="51.35" class="dim"/>
+<line x1="54" y1="52" x2="55.2" y2="52.65" class="dim"/>
+<line x1="80" y1="52" x2="78.8" y2="51.35" class="dim"/>
+<line x1="80" y1="52" x2="78.8" y2="52.65" class="dim"/>
+<text x="67" y="50.8" font-size="2.4" text-anchor="middle" class="txt">26</text>
+<line x1="80" y1="57.25" x2="89" y2="57.25" class="dim"/>
+<line x1="80" y1="76.75" x2="89" y2="76.75" class="dim"/>
+<line x1="87" y1="57.25" x2="87" y2="76.75" class="dim"/>
+<line x1="87" y1="57.25" x2="86.35" y2="58.45" class="dim"/>
+<line x1="87" y1="57.25" x2="87.65" y2="58.45" class="dim"/>
+<line x1="87" y1="76.75" x2="86.35" y2="75.55" class="dim"/>
+<line x1="87" y1="76.75" x2="87.65" y2="75.55" class="dim"/>
+<text x="85.8" y="67" font-size="2.4" text-anchor="middle" class="txt" transform="rotate(-90 85.8 67)">19,5</text>
+<text x="25" y="133" font-size="1.9" text-anchor="start" class="note">Ventana centrada en (-8, -8) respecto al centro · labio 94,7 × 64,7</text>
+<text x="145" y="36" font-size="3.8" text-anchor="start" class="title">2 · BASE — VISTA INTERIOR</text>
+<rect x="145" y="40" width="100" height="70" rx="4" class="edge"/>
+<rect x="147.4" y="42.4" width="95.2" height="65.2" rx="1.6" class="hidden"/>
+<rect x="170" y="58" width="50" height="34" rx="2" class="module"/>
+<text x="195" y="73" font-size="2.3" text-anchor="middle" class="small">LiPo 50 × 34</text>
+<text x="195" y="78" font-size="2" text-anchor="middle" class="small">máx. 10 mm</text>
+<circle cx="159" cy="53" r="3.5" class="edge"/>
+<circle cx="159" cy="53" r="2.1" class="hidden"/>
+<text x="159" y="48" font-size="1.8" text-anchor="middle" class="small">PCB</text>
+<circle cx="231" cy="53" r="3.5" class="edge"/>
+<circle cx="231" cy="53" r="2.1" class="hidden"/>
+<text x="231" y="48" font-size="1.8" text-anchor="middle" class="small">PCB</text>
+<circle cx="195" cy="102.5" r="3.5" class="edge"/>
+<circle cx="195" cy="102.5" r="2.1" class="hidden"/>
+<text x="195" y="97.5" font-size="1.8" text-anchor="middle" class="small">PCB</text>
+<circle cx="153" cy="48" r="3.5" class="edge"/>
+<circle cx="153" cy="48" r="2.1" class="hidden"/>
+<circle cx="237" cy="48" r="3.5" class="edge"/>
+<circle cx="237" cy="48" r="2.1" class="hidden"/>
+<circle cx="153" cy="102" r="3.5" class="edge"/>
+<circle cx="153" cy="102" r="2.1" class="hidden"/>
+<circle cx="237" cy="102" r="3.5" class="edge"/>
+<circle cx="237" cy="102" r="2.1" class="hidden"/>
+<circle cx="245" cy="93" r="6.25" class="edge"/>
+<circle cx="245" cy="78.5" r="3.25" class="edge"/>
+<rect x="212" y="107" width="10" height="3" rx="0" class="edge"/>
+<rect x="181" y="40" width="8" height="4" rx="0" class="edge"/>
+<text x="248" y="91" font-size="1.9" text-anchor="start" class="small">BNC</text>
+<text x="248" y="76" font-size="1.9" text-anchor="start" class="small">TRS</text>
+<text x="217" y="105" font-size="1.8" text-anchor="middle" class="small">USB-C</text>
+<text x="185" y="38" font-size="1.8" text-anchor="middle" class="small">ON/OFF</text>
+<line x1="145" y1="110" x2="145" y2="129" class="dim"/>
+<line x1="245" y1="110" x2="245" y2="129" class="dim"/>
+<line x1="145" y1="127" x2="245" y2="127" class="dim"/>
+<line x1="145" y1="127" x2="146.2" y2="126.35" class="dim"/>
+<line x1="145" y1="127" x2="146.2" y2="127.65" class="dim"/>
+<line x1="245" y1="127" x2="243.8" y2="126.35" class="dim"/>
+<line x1="245" y1="127" x2="243.8" y2="127.65" class="dim"/>
+<text x="195" y="125.8" font-size="2.4" text-anchor="middle" class="txt">100</text>
+<line x1="159" y1="102.5" x2="159" y2="121" class="dim"/>
+<line x1="231" y1="102.5" x2="231" y2="121" class="dim"/>
+<line x1="159" y1="119" x2="231" y2="119" class="dim"/>
+<line x1="159" y1="119" x2="160.2" y2="118.35" class="dim"/>
+<line x1="159" y1="119" x2="160.2" y2="119.65" class="dim"/>
+<line x1="231" y1="119" x2="229.8" y2="118.35" class="dim"/>
+<line x1="231" y1="119" x2="229.8" y2="119.65" class="dim"/>
+<text x="195" y="117.8" font-size="2.4" text-anchor="middle" class="txt">72</text>
+<line x1="145" y1="40" x2="133" y2="40" class="dim"/>
+<line x1="145" y1="110" x2="133" y2="110" class="dim"/>
+<line x1="135" y1="40" x2="135" y2="110" class="dim"/>
+<line x1="135" y1="40" x2="134.35" y2="41.2" class="dim"/>
+<line x1="135" y1="40" x2="135.65" y2="41.2" class="dim"/>
+<line x1="135" y1="110" x2="134.35" y2="108.8" class="dim"/>
+<line x1="135" y1="110" x2="135.65" y2="108.8" class="dim"/>
+<text x="133.8" y="75" font-size="2.4" text-anchor="middle" class="txt" transform="rotate(-90 133.8 75)">70</text>
+<line x1="220" y1="58" x2="252" y2="58" class="dim"/>
+<line x1="220" y1="92" x2="252" y2="92" class="dim"/>
+<line x1="250" y1="58" x2="250" y2="92" class="dim"/>
+<line x1="250" y1="58" x2="249.35" y2="59.2" class="dim"/>
+<line x1="250" y1="58" x2="250.65" y2="59.2" class="dim"/>
+<line x1="250" y1="92" x2="249.35" y2="90.8" class="dim"/>
+<line x1="250" y1="92" x2="250.65" y2="90.8" class="dim"/>
+<text x="248.8" y="75" font-size="2.4" text-anchor="middle" class="txt" transform="rotate(-90 248.8 75)">34</text>
+<text x="145" y="133" font-size="1.9" text-anchor="start" class="note">PCB 92 × 62 · taladros M3 en (-36,-22), (36,-22) y (0,-27,5)</text>
+<text x="25" y="146" font-size="3.8" text-anchor="start" class="title">3 · ALZADO FRONTAL</text>
+<rect x="25" y="150" width="100" height="40" rx="0" class="edge"/>
+<line x1="27.4" y1="150" x2="27.4" y2="190" class="hidden"/>
+<line x1="122.6" y1="150" x2="122.6" y2="190" class="hidden"/>
+<line x1="29" y1="176.6" x2="121" y2="176.6" class="edge"/>
+<rect x="50" y="177.6" width="50" height="10" rx="1" class="hidden"/>
+<text x="75" y="184" font-size="1.9" text-anchor="middle" class="small">LiPo</text>
+<line x1="25" y1="152.4" x2="125" y2="152.4" class="hidden"/>
+<line x1="25" y1="187.6" x2="125" y2="187.6" class="hidden"/>
+<rect x="71" y="178" width="8" height="4" rx="0" class="edge"/>
+<text x="75" y="176" font-size="1.8" text-anchor="middle" class="small">SW</text>
+<line x1="25" y1="190" x2="25" y2="202" class="dim"/>
+<line x1="125" y1="190" x2="125" y2="202" class="dim"/>
+<line x1="25" y1="200" x2="125" y2="200" class="dim"/>
+<line x1="25" y1="200" x2="26.2" y2="199.35" class="dim"/>
+<line x1="25" y1="200" x2="26.2" y2="200.65" class="dim"/>
+<line x1="125" y1="200" x2="123.8" y2="199.35" class="dim"/>
+<line x1="125" y1="200" x2="123.8" y2="200.65" class="dim"/>
+<text x="75" y="198.8" font-size="2.4" text-anchor="middle" class="txt">100</text>
+<line x1="25" y1="150" x2="13" y2="150" class="dim"/>
+<line x1="25" y1="190" x2="13" y2="190" class="dim"/>
+<line x1="15" y1="150" x2="15" y2="190" class="dim"/>
+<line x1="15" y1="150" x2="14.35" y2="151.2" class="dim"/>
+<line x1="15" y1="150" x2="15.65" y2="151.2" class="dim"/>
+<line x1="15" y1="190" x2="14.35" y2="188.8" class="dim"/>
+<line x1="15" y1="190" x2="15.65" y2="188.8" class="dim"/>
+<text x="13.8" y="170" font-size="2.4" text-anchor="middle" class="txt" transform="rotate(-90 13.8 170)">40</text>
+<text x="25" y="206" font-size="1.9" text-anchor="start" class="note">PCB a 13,4 mm del fondo · batería 10 mm bajo la PCB · tapa 2,4 mm</text>
+<text x="145" y="146" font-size="3.8" text-anchor="start" class="title">4 · LATERAL DERECHO</text>
+<rect x="145" y="150" width="70" height="40" rx="0" class="edge"/>
+<circle cx="198" cy="170" r="6.25" class="edge"/>
+<circle cx="183.5" cy="170" r="3.25" class="edge"/>
+<rect x="211" y="173.5" width="4" height="4.5" rx="0" class="edge"/>
+<rect x="145" y="178" width="4" height="4" rx="0" class="edge"/>
+<text x="198" y="164" font-size="1.8" text-anchor="middle" class="small">BNC</text>
+<text x="183" y="168" font-size="1.8" text-anchor="middle" class="small">TRS</text>
+<line x1="145" y1="190" x2="145" y2="202" class="dim"/>
+<line x1="215" y1="190" x2="215" y2="202" class="dim"/>
+<line x1="145" y1="200" x2="215" y2="200" class="dim"/>
+<line x1="145" y1="200" x2="146.2" y2="199.35" class="dim"/>
+<line x1="145" y1="200" x2="146.2" y2="200.65" class="dim"/>
+<line x1="215" y1="200" x2="213.8" y2="199.35" class="dim"/>
+<line x1="215" y1="200" x2="213.8" y2="200.65" class="dim"/>
+<text x="180" y="198.8" font-size="2.4" text-anchor="middle" class="txt">70</text>
+<line x1="145" y1="150" x2="133" y2="150" class="dim"/>
+<line x1="145" y1="190" x2="133" y2="190" class="dim"/>
+<line x1="135" y1="150" x2="135" y2="190" class="dim"/>
+<line x1="135" y1="150" x2="134.35" y2="151.2" class="dim"/>
+<line x1="135" y1="150" x2="135.65" y2="151.2" class="dim"/>
+<line x1="135" y1="190" x2="134.35" y2="188.8" class="dim"/>
+<line x1="135" y1="190" x2="135.65" y2="188.8" class="dim"/>
+<text x="133.8" y="170" font-size="2.4" text-anchor="middle" class="txt" transform="rotate(-90 133.8 170)">40</text>
+<line x1="198" y1="190" x2="207" y2="190" class="dim"/>
+<line x1="198" y1="170" x2="207" y2="170" class="dim"/>
+<line x1="205" y1="190" x2="205" y2="170" class="dim"/>
+<line x1="205" y1="190" x2="204.35" y2="191.2" class="dim"/>
+<line x1="205" y1="190" x2="205.65" y2="191.2" class="dim"/>
+<line x1="205" y1="170" x2="204.35" y2="168.8" class="dim"/>
+<line x1="205" y1="170" x2="205.65" y2="168.8" class="dim"/>
+<text x="203.8" y="180" font-size="2.4" text-anchor="middle" class="txt" transform="rotate(-90 203.8 180)">20</text>
+<text x="153" y="177" font-size="1.8" text-anchor="start" class="small">USB-C / SW</text>
+<text x="310" y="40" font-size="3.8" text-anchor="start" class="title">NOTAS</text>
+<text x="310" y="48" font-size="1.95" text-anchor="start" class="note">1. Material: PETG/ABS. Capas 0,2 mm; 3 perímetros; 20–30 % infill.</text>
+<text x="310" y="53" font-size="1.95" text-anchor="start" class="note">2. PCB portadora: 92 × 62 mm. 3 standoffs M3 a z=13,4 mm.</text>
+<text x="310" y="58" font-size="1.95" text-anchor="start" class="note">3. Batería LiPo 50 × 34 × 10 máx. bajo la PCB.</text>
+<text x="310" y="63" font-size="1.95" text-anchor="start" class="note">4. Insertos M3×5×4,2: 3 en standoffs de PCB y 4 en jefes de tapa.</text>
+<text x="310" y="68" font-size="1.95" text-anchor="start" class="note">5. Tornillos M3×10: 3 para la PCB, 4 para la tapa.</text>
+<text x="310" y="73" font-size="1.95" text-anchor="start" class="note">6. BNC Ø12,5 y TRS Ø6,5 en el lateral derecho; USB-C 10×4,5 atrás.</text>
+<text x="310" y="78" font-size="1.95" text-anchor="start" class="note">7. Interruptor 8×4 en el frontal; cablear a J6 de la PCB.</text>
+<text x="310" y="83" font-size="1.95" text-anchor="start" class="note">8. La OLED va en la tapa y se conecta a J3 con 4 cables.</text>
+<text x="310" y="88" font-size="1.95" text-anchor="start" class="note">9. Imprimir prueba y comprobar el encaje de la PCB y los conectores.</text>
+<text x="310" y="100" font-size="3.4" text-anchor="start" class="title">PIEZAS</text>
+<line x1="310" y1="104" x2="405" y2="104" class="edge"/>
+<line x1="310" y1="110" x2="405" y2="110" class="edge"/>
+<text x="312" y="108" font-size="1.9" text-anchor="start" class="small">ITEM</text>
+<text x="330" y="108" font-size="1.9" text-anchor="start" class="small">PIEZA</text>
+<text x="397" y="108" font-size="1.9" text-anchor="end" class="small">CANT.</text>
+<text x="313" y="115" font-size="1.9" text-anchor="start" class="small">1</text>
+<text x="330" y="115" font-size="1.9" text-anchor="start" class="small">Carcasa inferior</text>
+<text x="397" y="115" font-size="1.9" text-anchor="end" class="small">1</text>
+<line x1="310" y1="116.5" x2="405" y2="116.5" class="thin"/>
+<text x="313" y="121" font-size="1.9" text-anchor="start" class="small">2</text>
+<text x="330" y="121" font-size="1.9" text-anchor="start" class="small">Tapa</text>
+<text x="397" y="121" font-size="1.9" text-anchor="end" class="small">1</text>
+<line x1="310" y1="122.5" x2="405" y2="122.5" class="thin"/>
+<text x="313" y="127" font-size="1.9" text-anchor="start" class="small">3</text>
+<text x="330" y="127" font-size="1.9" text-anchor="start" class="small">Inserto M3×5×4,2</text>
+<text x="397" y="127" font-size="1.9" text-anchor="end" class="small">7</text>
+<line x1="310" y1="128.5" x2="405" y2="128.5" class="thin"/>
+<text x="313" y="133" font-size="1.9" text-anchor="start" class="small">4</text>
+<text x="330" y="133" font-size="1.9" text-anchor="start" class="small">Tornillo M3×10</text>
+<text x="397" y="133" font-size="1.9" text-anchor="end" class="small">7</text>
+<line x1="310" y1="134.5" x2="405" y2="134.5" class="thin"/>
+<text x="313" y="139" font-size="1.9" text-anchor="start" class="small">5</text>
+<text x="330" y="139" font-size="1.9" text-anchor="start" class="small">BNC panel</text>
+<text x="397" y="139" font-size="1.9" text-anchor="end" class="small">1</text>
+<line x1="310" y1="140.5" x2="405" y2="140.5" class="thin"/>
+<text x="313" y="145" font-size="1.9" text-anchor="start" class="small">6</text>
+<text x="330" y="145" font-size="1.9" text-anchor="start" class="small">TRS panel</text>
+<text x="397" y="145" font-size="1.9" text-anchor="end" class="small">1</text>
+<line x1="310" y1="146.5" x2="405" y2="146.5" class="thin"/>
+<text x="313" y="151" font-size="1.9" text-anchor="start" class="small">7</text>
+<text x="330" y="151" font-size="1.9" text-anchor="start" class="small">USB-C / TP4056</text>
+<text x="397" y="151" font-size="1.9" text-anchor="end" class="small">1</text>
+<line x1="310" y1="152.5" x2="405" y2="152.5" class="thin"/>
+<text x="313" y="157" font-size="1.9" text-anchor="start" class="small">8</text>
+<text x="330" y="157" font-size="1.9" text-anchor="start" class="small">Interruptor 8×4</text>
+<text x="397" y="157" font-size="1.9" text-anchor="end" class="small">1</text>
+<line x1="310" y1="158.5" x2="405" y2="158.5" class="thin"/>
+<rect x="230" y="247" width="180" height="40" rx="0" class="edge"/>
+<line x1="230" y1="257" x2="410" y2="257" class="edge"/>
+<line x1="230" y1="267" x2="410" y2="267" class="edge"/>
+<line x1="230" y1="277" x2="410" y2="277" class="edge"/>
+<line x1="340" y1="247" x2="340" y2="287" class="edge"/>
+<line x1="370" y1="257" x2="370" y2="287" class="edge"/>
+<text x="234" y="254" font-size="4" text-anchor="start" class="title">TIMECODE BOX · CARRIER 92×62</text>
+<text x="336" y="254" font-size="2.6" text-anchor="end" class="small">TCB-ENC-002</text>
+<text x="234" y="264" font-size="2.2" text-anchor="start" class="small">Carcasa para PCB 92 × 62</text>
+<text x="342" y="264" font-size="2.2" text-anchor="start" class="small">Rev: A</text>
+<text x="234" y="274" font-size="2.2" text-anchor="start" class="small">Escala 1:1 · mm</text>
+<text x="372" y="264" font-size="2" text-anchor="start" class="small">Fecha: 2026-12-06</text>
+<text x="342" y="274" font-size="2.2" text-anchor="start" class="small">Hoja 1/1</text>
+<text x="234" y="284" font-size="2.2" text-anchor="start" class="small">Diseño: Timecode Box DIY</text>
+<text x="372" y="284" font-size="2" text-anchor="start" class="small">Tol. general ±0,2</text>
+</svg>

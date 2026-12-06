@@ -4,16 +4,16 @@ Proyecto de partida para llevar el Timecode Box a una PCB. Incluye dos bases:
 
 | Placa | Archivo | Tamaño | Componentes | Nets | Estado |
 | --- | --- | --- | --- | --- | --- |
-| Principal | `pcb/timecode-box-main.kicad_pcb` | 100 × 70 mm | 21 | 14 | 0 DRC · sin rutear |
+| Principal | `pcb/timecode-box-main.kicad_pcb` | 92 × 62 mm | 20 | 14 | 0 DRC · ruteada |
 | BNC activa | `pcb/timecode-box-bnc-active.kicad_pcb` | 50 × 40 mm | 18 | 11 | 0 DRC · sin rutear |
 
-Las 32/29 conexiones pendientes que reporta DRC son los pads **sin pistas**, algo
-normal en una base sin ruteo. No hay violaciones de reglas geométricas ni de
-serigrafía.
+La PCB principal está **ruteada** con Freerouting y no tiene pads sin conectar.
+La placa BNC activa sigue siendo una base sin pistas: sus 29 conexiones pendientes
+son las pistas que faltan, no violaciones de reglas.
 
-![PCB principal · vista 3D](preview/pcb-preview-main.png)
+![PCB principal · vista 3D](preview/pcb-preview-main-routed.png)
 
-![PCB principal · vista 2D](preview/pcb-main-2d.png)
+![PCB principal · vista 2D ruteada](preview/pcb-main-routed-2d.png)
 
 ![PCB BNC activa · vista 3D](preview/pcb-preview-active.png)
 
@@ -21,24 +21,31 @@ serigrafía.
 
 | Archivo | Contenido |
 | --- | --- |
-| `pcb/timecode-box-main.kicad_pcb` | Base principal, 2 capas, footprints y nets asignadas |
+| `pcb/timecode-box-main.kicad_pcb` | PCB principal ruteada, 92 × 62 mm, 2 capas |
+| `pcb/timecode-box-main.kicad_pro` | Proyecto KiCad y reglas de la PCB principal |
+| `pcb/timecode-box-main.dsn` / `.ses` | Entrada y sesión de Freerouting |
 | `pcb/timecode-box-bnc-active.kicad_pcb` | Base del driver BNC activo 75 Ω |
 | `netlist/timecode-box-main.net` | Netlist KiCad (formato `export version E`) |
 | `netlist/timecode-box-bnc-active.net` | Netlist KiCad del driver BNC |
 | `netlist/*.csv` | Tabla net / ref / pin / valor / footprint |
 | `footprints/TCB.pretty/` | Footprints propios de los módulos |
 | `preview/` | Vistas 2D/3D y SVG de las placas |
-| `reports/` | Informes DRC de KiCad 10 |
+| `reports/drc-main-routed.txt` | DRC de la PCB principal ruteada |
+| `reports/drc-active.txt` | DRC de la base BNC activa |
 | `make_footprints.py` | Genera la librería `TCB.pretty` |
 | `build_main.py` | Genera netlist y PCB principal |
 | `build_active.py` | Genera netlist y PCB BNC activa |
+| `route_main.py` | Exporta DSN e importa la sesión SES de Freerouting |
 | `validate_netlist.py` | Comprueba sintaxis, referencias, nets y CSV |
 
 ## Validación
 
 - KiCad **10.0.8**.
 - `kicad-cli pcb drc`: **0 infracciones** en ambas placas.
-- Netlist principal: 21 componentes, 14 nets, 46 nodos.
+- PCB principal: **0 pads sin conectar**; ruteada con Freerouting.
+- PCB principal: 124 pistas, 5 vías, 20 footprints, 92 × 62 mm.
+- PCB BNC activa: 0 infracciones y 29 pads sin pistas (base sin rutear).
+- Netlist principal: 20 componentes, 14 nets, 46 nodos.
 - Netlist BNC activa: 18 componentes, 11 nets, 40 nodos.
 - `validate_netlist.py`: paréntesis, referencias, correspondencia CSV/netlist y
   contraste de cada nodo con los pads reales de la PCB.
@@ -47,11 +54,12 @@ serigrafía.
 ## Cómo abrir
 
 1. Abre `pcb/timecode-box-main.kicad_pcb` directamente en KiCad 10.
-2. Las nets ya están asignadas; puedes empezar a rutear.
-3. Los footprints propios están embebidos en la placa. Para editar la librería,
+2. La PCB principal ya está ruteada; revisa el ruteo y ajusta si quieres.
+3. La PCB BNC activa está sin rutear; es una base para ese driver.
+4. Los footprints propios están embebidos en la placa. Para editar la librería,
    añade `footprints/TCB.pretty` en **Preferences → Manage Footprint Libraries**
    o usa el `fp-lib-table` del proyecto.
-4. El netlist `.net` sirve como referencia y para herramientas externas. No hay
+5. El netlist `.net` sirve como referencia y para herramientas externas. No hay
    un `.kicad_sch` nativo: la fuente eléctrica es
    [`../electronics/conexiones-pin-a-pin.md`](../electronics/conexiones-pin-a-pin.md).
 
@@ -140,18 +148,18 @@ resistencias CC de 5,1 kΩ.
 
 ## Limitaciones importantes
 
-- **La PCB principal de 100 × 70 mm no encaja en la carcasa actual**: el hueco
-  interior del CAD es 95,2 × 65,2 mm. Es una base eléctrica de portadora; para
-  integrarla hay que rediseñar la bandeja/standoffs o hacer una PCB de 92 × 62 mm.
-- No hay pistas, planos de cobre ni salidas de fabricación. Es una base para
-  rutear.
+- La PCB principal de **92 × 62 mm** encaja en la nueva carcasa carrier de
+  [`cad/carrier/`](../cad/carrier/README.md), con 3 standoffs M3.
+- El ruteo está hecho, pero no hay planos de cobre ni salidas de fabricación
+  (Gerbers/STEP) generadas todavía.
 - Los footprints de los módulos son headers genéricos. Confirma el orden físico
   de tu DS3231, OLED, TP4056 y SuperMini.
 - El BNC y el TRS de la PCB son headers de 2/3 pines; los conectores de panel se
   cablean desde ahí.
 - El netlist es independiente del `.kicad_sch`; no se ha generado un esquema
   nativo de KiCad. La referencia eléctrica es el plano de `electronics/`.
-- La placa BNC activa es una base de 50 × 40 mm sin taladros de montaje.
+- La placa BNC activa es una base de 50 × 40 mm sin taladros de montaje y sin
+  rutear.
 
 ## Regenerar
 
@@ -166,22 +174,31 @@ cd kicad
 & $py validate_netlist.py
 ```
 
+Ruteo de la PCB principal:
+
+```powershell
+& $py route_main.py export
+& "C:\ruta\a\freerouting-cli.exe" -de pcb/timecode-box-main.dsn `
+  -do pcb/timecode-box-main.ses -mp 100 -mt 8
+& $py route_main.py import
+```
+
 DRC:
 
 ```powershell
 $cli = "$env:LOCALAPPDATA\Programs\KiCad\10.0\bin\kicad-cli.exe"
-& $cli pcb drc --output reports/drc-main.txt --severity-all pcb/timecode-box-main.kicad_pcb
+& $cli pcb drc --output reports/drc-main-routed.txt --severity-all pcb/timecode-box-main.kicad_pcb
 & $cli pcb drc --output reports/drc-active.txt --severity-all pcb/timecode-box-bnc-active.kicad_pcb
 ```
 
 Vistas previas:
 
 ```powershell
-& $cli pcb render --output preview/pcb-preview-main.png --width 1600 --height 1000 `
+& $cli pcb render --output preview/pcb-preview-main-routed.png --width 1600 --height 1000 `
   --side top --background opaque --quality high --rotate "-35,0,35" `
   pcb/timecode-box-main.kicad_pcb
-& $cli pcb export svg --output preview/pcb-main.svg `
-  --layers "F.Cu,F.Silkscreen,F.Fab,Edge.Cuts" --mode-single `
+& $cli pcb export svg --output preview/pcb-main-routed.svg `
+  --layers "F.Cu,B.Cu,F.Silkscreen,Edge.Cuts" --mode-single `
   --page-size-mode 2 --fit-page-to-board --exclude-drawing-sheet `
-  --black-and-white pcb/timecode-box-main.kicad_pcb
+  pcb/timecode-box-main.kicad_pcb
 ```
