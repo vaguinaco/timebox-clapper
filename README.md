@@ -7,6 +7,8 @@ actúa como claqueta digital y reloj maestro.
 El proyecto está terminado en sus cuatro fases: firmware, protocolo BLE, PWA y
 documentación. La única validación pendiente es con hardware físico real.
 
+**Demo en vivo:** [https://vaguinaco.github.io/timebox-clapper/](https://vaguinaco.github.io/timebox-clapper/)
+
 ---
 
 ## Contenido
@@ -421,34 +423,53 @@ en HTTPS.
 4. Source: **Deploy from a branch**, branch `main`, carpeta `/ (root)`.
 5. Abre `https://TU_USUARIO.github.io/timecode-clapper/` en la tablet.
 
-**Opción B — monorepo con GitHub Actions**
+**Opción B — monorepo con GitHub Actions (la usada en este repositorio)**
 
-Si publicas este repositorio completo, GitHub Pages no puede servir una subcarpeta
-directamente con "Deploy from a branch". Añade un workflow como este:
+Este repositorio incluye `.github/workflows/pages.yml`, que publica
+`tablet-clapper-app/` en GitHub Pages en cada push a `main`. La web está
+disponible en:
+
+```text
+https://vaguinaco.github.io/timebox-clapper/
+```
+
+Pasos para replicarlo desde cero:
+
+1. Sube el proyecto completo a GitHub.
+2. Ve a **Settings → Pages → Build and deployment**.
+3. En **Source**, elige **GitHub Actions**.
+4. Haz push a `main` o lanza el workflow manualmente desde **Actions**.
+
+El workflow incluido es:
 
 ```yaml
-name: Deploy PWA
+name: Deploy PWA to GitHub Pages
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
   pages: write
   id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment: github-pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: tablet-clapper-app
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
+        id: deployment
 ```
-
-Después activa **Settings → Pages → Source: GitHub Actions**.
 
 ### Instalar en la tablet
 
