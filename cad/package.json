@@ -1,0 +1,16 @@
+{
+  "name": "timecode-box-cad",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CAD paramétrico y planos mecánicos del Timecode Box",
+  "scripts": {
+    "build": "node build.js",
+    "validate": "node validate.js",
+    "preview": "node preview.js",
+    "plano": "node draw-plano.js",
+    "all": "npm run build && npm run validate && npm run preview && npm run plano"
+  },
+  "dependencies": {
+    "manifold-3d": "^3.5.5"
+  }
+}

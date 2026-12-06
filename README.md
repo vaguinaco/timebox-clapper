@@ -23,8 +23,9 @@ documentación. La única validación pendiente es con hardware físico real.
 - [Flujo de trabajo en rodaje](#flujo-de-trabajo-en-rodaje)
 - [Calibración del nivel LTC](#calibración-del-nivel-ltc)
 - [Solución de problemas](#solución-de-problemas)
-- [Renders conceptuales](#renders-conceptuales)
 - [Validación realizada](#validación-realizada)
+- [Renders conceptuales](#renders-conceptuales)
+- [CAD y plano mecánico](#cad-y-plano-mecánico)
 - [Licencia](#licencia)
 
 ---
@@ -69,6 +70,12 @@ codigo/
 ├── agents.md                     Especificación del proyecto
 ├── README.md                     Este documento
 ├── .gitignore
+├── docs/                         Renders conceptuales
+├── cad/                          CAD paramétrico, STL y plano mecánico
+│   ├── build.js                  Fuente paramétrica Manifold
+│   ├── stl/                      Carcasa inferior y tapa
+│   ├── plano-mecanico.pdf        Plano A3 1:1
+│   └── README.md                 Notas de impresión y montaje
 ├── firmware/
 │   ├── platformio.ini            Configuración de PlatformIO
 │   ├── include/
@@ -789,19 +796,31 @@ para reajustar.
 - Flujo BLE simulado con dos cajas: escaneo, conexión, notificaciones, etiquetas
   persistentes, desconexión y Jam-Sync con `epoch` común y `delay 2000`.
 
+### CAD
+
+- Modelo generado con Manifold; `status()` devuelve `NoError` en base y tapa.
+- Base: 7.048 triángulos, 0 aristas abiertas, 0 no-manifold, 0 degenerados,
+  44,57 cm³.
+- Tapa: 3.872 triángulos, 0 aristas abiertas, 0 no-manifold, 0 degenerados,
+  16,57 cm³.
+- Plano A3 a escala 1:1 con PDF de 420 × 297 mm, notas de impresión y BOM.
+- Validación reproducible con `cd cad && npm run all`.
+
 ### Pendiente con hardware físico
 
 - Conectar cajas ESP32-C3 reales y comprobar el enganche LTC en las cámaras.
 - Instalar la PWA por HTTPS en la tablet Android y probar el escaneo BLE real.
 - Calibrar el nivel de salida con la cámara/grabadora definitiva.
 - Montar y validar la variante BNC (pasiva y activa 75 Ω) con el equipo real.
+- Imprimir el CAD y validar tolerancias, encaje de módulos y conectores.
 
 ---
 
 ## Renders conceptuales
 
-Imágenes orientativas del montaje. No son un plano mecánico ni un diseño CAD
-definitivo; sirven para visualizar el reparto de componentes y el aspecto final.
+Imágenes orientativas del montaje. Los renders usan una carcasa aproximada de
+95 × 62 × 28 mm; el CAD definitivo está en la sección siguiente y mide
+100 × 70 × 34 mm.
 
 ### Vista exterior
 
@@ -817,6 +836,33 @@ definitivo; sirven para visualizar el reparto de componentes y el aspecto final.
 
 El esquema también está disponible como SVG editable en
 [`docs/montaje-esquema.svg`](docs/montaje-esquema.svg).
+
+---
+
+## CAD y plano mecánico
+
+El CAD paramétrico y el plano A3 están en [`cad/`](cad/README.md).
+
+- **Dimensiones exteriores:** 100 × 70 × 34 mm.
+- **STL:** [carcasa inferior](cad/stl/timecode-box-base.stl) ·
+  [tapa](cad/stl/timecode-box-lid.stl).
+- **Plano:** [PDF A3](cad/plano-mecanico.pdf) ·
+  [SVG editable](cad/plano-mecanico.svg) ·
+  [PNG](cad/plano-mecanico.png).
+- **Fuente paramétrica:** [`cad/build.js`](cad/build.js), construida con
+  Manifold.
+- **Validación:** mallas manifold, 0 aristas abiertas, 0 no-manifold y
+  0 triángulos degenerados.
+
+![Plano mecánico A3 del Timecode Box](cad/plano-mecanico.png)
+
+Incluye alojamientos para ESP32-C3, DS3231, OLED, TP4056, batería LiPo y placa
+LTC; cutouts para BNC, TRS, USB-C e interruptor; insertos M3 y ventana OLED.
+El plano está a escala 1:1, con notas de impresión y lista de piezas.
+
+> El CAD es un diseño de referencia: imprime una prueba y comprueba las
+> tolerancias de tus módulos y conectores concretos antes de fabricar varias
+> unidades.
 
 ---
 

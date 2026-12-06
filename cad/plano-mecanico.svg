@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+  <style>@page { size: A3 landscape; margin: 0; } 
+  .frame { fill: none; stroke: #111; stroke-width: 0.7; }
+  .frame-thin { fill: none; stroke: #111; stroke-width: 0.25; }
+  .edge { fill: none; stroke: #111; stroke-width: 0.45; stroke-linecap: round; stroke-linejoin: round; }
+  .hidden { fill: none; stroke: #555; stroke-width: 0.25; stroke-dasharray: 1.5 1.2; }
+  .center { fill: none; stroke: #555; stroke-width: 0.2; stroke-dasharray: 4 1 1 1; }
+  .module { fill: #f2f2ee; stroke: #333; stroke-width: 0.3; }
+  .dim { fill: none; stroke: #111; stroke-width: 0.2; }
+  .leader { fill: none; stroke: #333; stroke-width: 0.2; stroke-dasharray: 1 1; }
+  .title { fill: #111; font-family: "Segoe UI", Arial, sans-serif; font-weight: 700; }
+  .txt { fill: #111; font-family: "Segoe UI", Arial, sans-serif; }
+  .small { fill: #111; font-family: "Segoe UI", Arial, sans-serif; }
+  .note { fill: #222; font-family: "Segoe UI", Arial, sans-serif; }
+</style>
+  <rect width="420" height="297" fill="#ffffff"/>
+  <rect x="10" y="10" width="400" height="277" rx="0" class="frame"/>
+  <rect x="12" y="12" width="396" height="273" rx="0" class="frame-thin"/>
+  <text x="25" y="40" font-size="4.2" text-anchor="start" class="title">1 · TAPA — VISTA EXTERIOR</text>
+  <rect x="25" y="45" width="100" height="70" rx="4" class="edge"/>
+  <rect x="27.65" y="47.65" width="94.7" height="64.7" rx="3.75" class="hidden"/>
+  <rect x="54" y="62.25" width="26" height="19.5" rx="0.6" class="edge"/>
+  <line x1="67" y1="52" x2="67" y2="92" class="center"/>
+  <line x1="44" y1="72" x2="92" y2="72" class="center"/>
+  <circle cx="33" cy="53" r="1.7" class="edge"/>
+  <circle cx="33" cy="53" r="3.1" class="hidden"/>
+  <circle cx="117" cy="53" r="1.7" class="edge"/>
+  <circle cx="117" cy="53" r="3.1" class="hidden"/>
+  <circle cx="33" cy="107" r="1.7" class="edge"/>
+  <circle cx="33" cy="107" r="3.1" class="hidden"/>
+  <circle cx="117" cy="107" r="1.7" class="edge"/>
+  <circle cx="117" cy="107" r="3.1" class="hidden"/>
+  <text x="67" y="71" font-size="2.3" text-anchor="middle" class="small">VENTANA OLED</text>
+  <text x="67" y="74" font-size="2" text-anchor="middle" class="small">26 × 19,5</text>
+  <line x1="80" y1="55" x2="96" y2="50" class="leader"/>
+  <text x="97" y="49" font-size="2.2" text-anchor="start" class="small">4 × Ø3,4</text>
+  <text x="97" y="52" font-size="2.2" text-anchor="start" class="small">Ø6,2 avellanado</text>
+  <line x1="25" y1="115" x2="25" y2="132" class="dim"/>
+  <line x1="125" y1="115" x2="125" y2="132" class="dim"/>
+  <line x1="25" y1="130" x2="125" y2="130" class="dim"/>
+  <line x1="25" y1="130" x2="26.2" y2="129.35" class="dim"/>
+  <line x1="25" y1="130" x2="26.2" y2="130.65" class="dim"/>
+  <line x1="125" y1="130" x2="123.8" y2="129.35" class="dim"/>
+  <line x1="125" y1="130" x2="123.8" y2="130.65" class="dim"/>
+  <text x="75" y="128.8" font-size="2.4" text-anchor="middle" class="txt">100</text>
+  <line x1="33" y1="107" x2="33" y2="124" class="dim"/>
+  <line x1="117" y1="107" x2="117" y2="124" class="dim"/>
+  <line x1="33" y1="122" x2="117" y2="122" class="dim"/>
+  <line x1="33" y1="122" x2="34.2" y2="121.35" class="dim"/>
+  <line x1="33" y1="122" x2="34.2" y2="122.65" class="dim"/>
+  <line x1="117" y1="122" x2="115.8" y2="121.35" class="dim"/>
+  <line x1="117" y1="122" x2="115.8" y2="122.65" class="dim"/>
+  <text x="75" y="120.8" font-size="2.4" text-anchor="middle" class="txt">84</text>
+  <line x1="25" y1="45" x2="13" y2="45" class="dim"/>
+  <line x1="25" y1="115" x2="13" y2="115" class="dim"/>
+  <line x1="15" y1="45" x2="15" y2="115" class="dim"/>
+  <line x1="15" y1="45" x2="14.35" y2="46.2" class="dim"/>
+  <line x1="15" y1="45" x2="15.65" y2="46.2" class="dim"/>
+  <line x1="15" y1="115" x2="14.35" y2="113.8" class="dim"/>
+  <line x1="15" y1="115" x2="15.65" y2="113.8" class="dim"/>
+  <text x="13.8" y="80" font-size="2.4" text-anchor="middle" class="txt" transform="rotate(-90 13.8 80)">70</text>
+  <line x1="117" y1="53" x2="134" y2="53" class="dim"/>
+  <line x1="117" y1="107" x2="134" y2="107" class="dim"/>
+  <line x1="132" y1="53" x2="132" y2="107" class="dim"/>
+  <line x1="132" y1="53" x2="131.35" y2="54.2" class="dim"/>
+  <line x1="132" y1="53" x2="132.65" y2="54.2" class="dim"/>
+  <line x1="132" y1="107" x2="131.35" y2="105.8" class="dim"/>
+  <line x1="132" y1="107" x2="132.65" y2="105.8" class="dim"/>
+  <text x="130.8" y="80" font-size="2.4" text-anchor="middle" class="txt" transform="rotate(-90 130.8 80)">54</text>
+  <line x1="54" y1="62.25" x2="54" y2="55" class="dim"/>
+  <line x1="80" y1="62.25" x2="80" y2="55" class="dim"/>
+  <line x1="54" y1="57" x2="80" y2="57" class="dim"/>
+  <line x1="54" y1="57" x2="55.2" y2="56.35" class="dim"/>
+  <line x1="54" y1="57" x2="55.2" y2="57.65" class="dim"/>
+  <line x1="80" y1="57" x2="78.8" y2="56.35" class="dim"/>
+  <line x1="80" y1="57" x2="78.8" y2="57.65" class="dim"/>
+  <text x="67" y="55.8" font-size="2.4" text-anchor="middle" class="txt">26</text>
+  <line x1="80" y1="62.25" x2="89" y2="62.25" class="dim"/>
+  <line x1="80" y1="81.75" x2="89" y2="81.75" class="dim"/>
+  <line x1="87" y1="62.25" x2="87" y2="81.75" class="dim"/>
+  <line x1="87" y1="62.25" x2="86.35" y2="63.45" class="dim"/>
+  <line x1="87" y1="62.25" x2="87.65" y2="63.45" class="dim"/>
+  <line x1="87" y1="81.75" x2="86.35" y2="80.55" class="dim"/>
+  <line x1="87" y1="81.75" x2="87.65" y2="80.55" class="dim"/>
+  <text x="89.8" y="72" font-size="2.4" text-anchor="middle" class="txt" transform="rotate(-90 89.8 72)">19,5</text>
+  <text x="25" y="136" font-size="2" text-anchor="start" class="note">Labio interior 94,7 × 64,7 · holgura 0,25 mm/lado</text>
+  <text x="145" y="40" font-size="4.2" text-anchor="start" class="title">2 · BASE — VISTA INTERIOR</text>
+  <rect x="145" y="45" width="100" height="70" rx="4" class="edge"/>
+  <rect x="147.4" y="47.4" width="95.2" height="65.2" rx="1.6" class="hidden"/>
+  <circle cx="153" cy="53" r="3.5" class="edge"/>
+  <circle cx="153" cy="53" r="2.1" class="hidden"/>
+  <circle cx="237" cy="53" r="3.5" class="edge"/>
+  <circle cx="237" cy="53" r="2.1" class="hidden"/>
+  <circle cx="153" cy="107" r="3.5" class="edge"/>
+  <circle cx="153" cy="107" r="2.1" class="hidden"/>
+  <circle cx="237" cy="107" r="3.5" class="edge"/>
+  <circle cx="237" cy="107" r="2.1" class="hidden"/>
+  <rect x="159" y="53" width="50" height="34" rx="1.5" class="module"/>
+  <text x="184" y="69" font-size="2.4" text-anchor="middle" class="small">LiPo</text>
+  <text x="184" y="72.2" font-size="2.1" text-anchor="middle" class="small">50 × 34</text>
+  <rect x="164.5" y="88" width="38" height="22" rx="1.5" class="module"/>
+  <text x="183.5" y="98" font-size="2.4" text-anchor="middle" class="small">DS3231</text>
+  <text x="183.5" y="101.2" font-size="2.1" text-anchor="middle" class="small">38 × 22</text>
+  <rect x="205" y="95.5" width="28" height="17" rx="1.5" class="module"/>
+  <text x="219" y="103" font-size="2.4" text-anchor="middle" class="small">TP4056</text>
+  <text x="219" y="106.2" font-size="2.1" text-anchor="middle" class="small">28 × 17</text>
+  <rect x="210.25" y="54" width="22.5" height="18" rx="1.5" class="module"/>
+  <text x="221.5" y="62" font-size="2.4" text-anchor="middle" class="small">ESP32-C3</text>
+  <text x="221.5" y="65.2" font-size="2.1" text-anchor="middle" class="small">22,5 × 18</text>
+  <rect x="211" y="73" width="30" height="20" rx="1.5" class="module"/>
+  <text x="226" y="82" font-size="2.4" text-anchor="middle" class="small">LTC</text>
+  <text x="226" y="85.2" font-size="2.1" text-anchor="middle" class="small">30 × 20</text>
+  <circle cx="145" cy="98" r="6.25" class="edge"/>
+  <circle cx="145" cy="98" r="8" class="hidden"/>
+  <circle cx="245" cy="98" r="3.25" class="edge"/>
+  <rect x="220" y="113" width="10" height="2" rx="0" class="edge"/>
+  <rect x="171" y="45" width="8" height="4" rx="0" class="edge"/>
+  <line x1="127" y1="94" x2="142" y2="98" class="leader"/>
+  <text x="126" y="92" font-size="2.2" text-anchor="start" class="small">BNC</text>
+  <text x="246" y="95" font-size="2.2" text-anchor="start" class="small">TRS</text>
+  <text x="225" y="110" font-size="2" text-anchor="middle" class="small">USB-C</text>
+  <text x="175" y="43" font-size="2" text-anchor="middle" class="small">SW</text>
+  <line x1="145" y1="115" x2="145" y2="132" class="dim"/>
+  <line x1="245" y1="115" x2="245" y2="132" class="dim"/>
+  <line x1="145" y1="130" x2="245" y2="130" class="dim"/>
+  <line x1="145" y1="130" x2="146.2" y2="129.35" class="dim"/>
+  <line x1="145" y1="130" x2="146.2" y2="130.65" class="dim"/>
+  <line x1="245" y1="130" x2="243.8" y2="129.35" class="dim"/>
+  <line x1="245" y1="130" x2="243.8" y2="130.65" class="dim"/>
+  <text x="195" y="128.8" font-size="2.4" text-anchor="middle" class="txt">100</text>
+  <line x1="153" y1="107" x2="153" y2="124" class="dim"/>
+  <line x1="237" y1="107" x2="237" y2="124" class="dim"/>
+  <line x1="153" y1="122" x2="237" y2="122" class="dim"/>
+  <line x1="153" y1="122" x2="154.2" y2="121.35" class="dim"/>
+  <line x1="153" y1="122" x2="154.2" y2="122.65" class="dim"/>
+  <line x1="237" y1="122" x2="235.8" y2="121.35" class="dim"/>
+  <line x1="237" y1="122" x2="235.8" y2="122.65" class="dim"/>
+  <text x="195" y="120.8" font-size="2.4" text-anchor="middle" class="txt">84</text>
+  <line x1="145" y1="45" x2="133" y2="45" class="dim"/>
+  <line x1="145" y1="115" x2="133" y2="115" class="dim"/>
+  <line x1="135" y1="45" x2="135" y2="115" class="dim"/>
+  <line x1="135" y1="45" x2="134.35" y2="46.2" class="dim"/>
+  <line x1="135" y1="45" x2="135.65" y2="46.2" class="dim"/>
+  <line x1="135" y1="115" x2="134.35" y2="113.8" class="dim"/>
+  <line x1="135" y1="115" x2="135.65" y2="113.8" class="dim"/>
+  <text x="133.8" y="80" font-size="2.4" text-anchor="middle" class="txt" transform="rotate(-90 133.8 80)">70</text>
+  <line x1="237" y1="53" x2="252" y2="53" class="dim"/>
+  <line x1="237" y1="107" x2="252" y2="107" class="dim"/>
+  <line x1="250" y1="53" x2="250" y2="107" class="dim"/>
+  <line x1="250" y1="53" x2="249.35" y2="54.2" class="dim"/>
+  <line x1="250" y1="53" x2="250.65" y2="54.2" class="dim"/>
+  <line x1="250" y1="107" x2="249.35" y2="105.8" class="dim"/>
+  <line x1="250" y1="107" x2="250.65" y2="105.8" class="dim"/>
+  <text x="248.8" y="80" font-size="2.4" text-anchor="middle" class="txt" transform="rotate(-90 248.8 80)">54</text>
+  <text x="145" y="136" font-size="2" text-anchor="start" class="note">Alojamientos con 0,2 mm de holgura por lado</text>
+  <text x="25" y="145" font-size="4.2" text-anchor="start" class="title">3 · ALZADO FRONTAL</text>
+  <rect x="25" y="150" width="100" height="34" rx="0" class="edge"/>
+  <line x1="27.4" y1="150" x2="27.4" y2="184" class="hidden"/>
+  <line x1="122.6" y1="150" x2="122.6" y2="184" class="hidden"/>
+  <line x1="25" y1="181.6" x2="125" y2="181.6" class="hidden"/>
+  <line x1="25" y1="181.6" x2="125" y2="181.6" class="hidden"/>
+  <rect x="51" y="172" width="8" height="4" rx="0" class="edge"/>
+  <text x="55" y="170" font-size="2" text-anchor="middle" class="small">SW</text>
+  <line x1="25" y1="184" x2="25" y2="202" class="dim"/>
+  <line x1="125" y1="184" x2="125" y2="202" class="dim"/>
+  <line x1="25" y1="200" x2="125" y2="200" class="dim"/>
+  <line x1="25" y1="200" x2="26.2" y2="199.35" class="dim"/>
+  <line x1="25" y1="200" x2="26.2" y2="200.65" class="dim"/>
+  <line x1="125" y1="200" x2="123.8" y2="199.35" class="dim"/>
+  <line x1="125" y1="200" x2="123.8" y2="200.65" class="dim"/>
+  <text x="75" y="198.8" font-size="2.4" text-anchor="middle" class="txt">100</text>
+  <line x1="25" y1="150" x2="13" y2="150" class="dim"/>
+  <line x1="25" y1="184" x2="13" y2="184" class="dim"/>
+  <line x1="15" y1="150" x2="15" y2="184" class="dim"/>
+  <line x1="15" y1="150" x2="14.35" y2="151.2" class="dim"/>
+  <line x1="15" y1="150" x2="15.65" y2="151.2" class="dim"/>
+  <line x1="15" y1="184" x2="14.35" y2="182.8" class="dim"/>
+  <line x1="15" y1="184" x2="15.65" y2="182.8" class="dim"/>
+  <text x="13.8" y="167" font-size="2.4" text-anchor="middle" class="txt" transform="rotate(-90 13.8 167)">34</text>
+  <text x="25" y="205" font-size="2" text-anchor="start" class="note">Pared 2,4 · suelo 2,4 · tapa 2,4 · labio 1,6</text>
+  <text x="145" y="145" font-size="4.2" text-anchor="start" class="title">4 · LATERAL DERECHO</text>
+  <rect x="145" y="150" width="70" height="34" rx="0" class="edge"/>
+  <circle cx="198" cy="164" r="3.25" class="edge"/>
+  <line x1="213" y1="179.5" x2="215" y2="179.5" class="edge"/>
+  <rect x="145" y="172" width="4" height="4" rx="0" class="edge"/>
+  <text x="198" y="159" font-size="2" text-anchor="middle" class="small">TRS Ø6,5</text>
+  <text x="205" y="183" font-size="1.9" text-anchor="middle" class="small">USB-C</text>
+  <text x="148" y="174" font-size="1.9" text-anchor="middle" class="small">SW</text>
+  <line x1="145" y1="184" x2="145" y2="202" class="dim"/>
+  <line x1="215" y1="184" x2="215" y2="202" class="dim"/>
+  <line x1="145" y1="200" x2="215" y2="200" class="dim"/>
+  <line x1="145" y1="200" x2="146.2" y2="199.35" class="dim"/>
+  <line x1="145" y1="200" x2="146.2" y2="200.65" class="dim"/>
+  <line x1="215" y1="200" x2="213.8" y2="199.35" class="dim"/>
+  <line x1="215" y1="200" x2="213.8" y2="200.65" class="dim"/>
+  <text x="180" y="198.8" font-size="2.4" text-anchor="middle" class="txt">70</text>
+  <line x1="145" y1="150" x2="133" y2="150" class="dim"/>
+  <line x1="145" y1="184" x2="133" y2="184" class="dim"/>
+  <line x1="135" y1="150" x2="135" y2="184" class="dim"/>
+  <line x1="135" y1="150" x2="134.35" y2="151.2" class="dim"/>
+  <line x1="135" y1="150" x2="135.65" y2="151.2" class="dim"/>
+  <line x1="135" y1="184" x2="134.35" y2="182.8" class="dim"/>
+  <line x1="135" y1="184" x2="135.65" y2="182.8" class="dim"/>
+  <text x="133.8" y="167" font-size="2.4" text-anchor="middle" class="txt" transform="rotate(-90 133.8 167)">34</text>
+  <line x1="198" y1="184" x2="207" y2="184" class="dim"/>
+  <line x1="198" y1="164" x2="207" y2="164" class="dim"/>
+  <line x1="205" y1="184" x2="205" y2="164" class="dim"/>
+  <line x1="205" y1="184" x2="204.35" y2="185.2" class="dim"/>
+  <line x1="205" y1="184" x2="205.65" y2="185.2" class="dim"/>
+  <line x1="205" y1="164" x2="204.35" y2="162.8" class="dim"/>
+  <line x1="205" y1="164" x2="205.65" y2="162.8" class="dim"/>
+  <text x="207.8" y="174" font-size="2.4" text-anchor="middle" class="txt" transform="rotate(-90 207.8 174)">20</text>
+  <text x="230" y="145" font-size="4.2" text-anchor="start" class="title">5 · LATERAL IZQUIERDO</text>
+  <rect x="230" y="150" width="70" height="34" rx="0" class="edge"/>
+  <circle cx="283" cy="164" r="6.25" class="edge"/>
+  <circle cx="283" cy="164" r="8" class="hidden"/>
+  <text x="283" y="158" font-size="2" text-anchor="middle" class="small">BNC Ø12,5</text>
+  <line x1="230" y1="184" x2="230" y2="202" class="dim"/>
+  <line x1="300" y1="184" x2="300" y2="202" class="dim"/>
+  <line x1="230" y1="200" x2="300" y2="200" class="dim"/>
+  <line x1="230" y1="200" x2="231.2" y2="199.35" class="dim"/>
+  <line x1="230" y1="200" x2="231.2" y2="200.65" class="dim"/>
+  <line x1="300" y1="200" x2="298.8" y2="199.35" class="dim"/>
+  <line x1="300" y1="200" x2="298.8" y2="200.65" class="dim"/>
+  <text x="265" y="198.8" font-size="2.4" text-anchor="middle" class="txt">70</text>
+  <line x1="230" y1="150" x2="218" y2="150" class="dim"/>
+  <line x1="230" y1="184" x2="218" y2="184" class="dim"/>
+  <line x1="220" y1="150" x2="220" y2="184" class="dim"/>
+  <line x1="220" y1="150" x2="219.35" y2="151.2" class="dim"/>
+  <line x1="220" y1="150" x2="220.65" y2="151.2" class="dim"/>
+  <line x1="220" y1="184" x2="219.35" y2="182.8" class="dim"/>
+  <line x1="220" y1="184" x2="220.65" y2="182.8" class="dim"/>
+  <text x="218.8" y="167" font-size="2.4" text-anchor="middle" class="txt" transform="rotate(-90 218.8 167)">34</text>
+  <line x1="283" y1="184" x2="297" y2="184" class="dim"/>
+  <line x1="283" y1="164" x2="297" y2="164" class="dim"/>
+  <line x1="295" y1="184" x2="295" y2="164" class="dim"/>
+  <line x1="295" y1="184" x2="294.35" y2="185.2" class="dim"/>
+  <line x1="295" y1="184" x2="295.65" y2="185.2" class="dim"/>
+  <line x1="295" y1="164" x2="294.35" y2="162.8" class="dim"/>
+  <line x1="295" y1="164" x2="295.65" y2="162.8" class="dim"/>
+  <text x="297.8" y="174" font-size="2.4" text-anchor="middle" class="txt" transform="rotate(-90 297.8 174)">20</text>
+  <text x="310" y="45" font-size="4.2" text-anchor="start" class="title">NOTAS</text>
+  <text x="310" y="53" font-size="2.15" text-anchor="start" class="note">1. Material: PETG o ABS. Capas 0,2 mm; 3 perímetros; 20 % infill.</text>
+  <text x="310" y="58" font-size="2.15" text-anchor="start" class="note">2. Insertos térmicos M3×5×4,2 en la base; tornillos M3×10.</text>
+  <text x="310" y="63" font-size="2.15" text-anchor="start" class="note">3. Tolerancia general ±0,2 mm. Imprimir prueba antes de producir.</text>
+  <text x="310" y="68" font-size="2.15" text-anchor="start" class="note">4. Ventana OLED 26×19,5. Fijar el módulo con cinta de espuma de 1 mm.</text>
+  <text x="310" y="73" font-size="2.15" text-anchor="start" class="note">5. Alojamientos: LiPo 50×34×10 máx.; DS3231 38×22; TP4056 28×17;</text>
+  <text x="310" y="78" font-size="2.15" text-anchor="start" class="note">    ESP32-C3 22,5×18; placa LTC 30×20. Holgura 0,2 mm por lado.</text>
+  <text x="310" y="83" font-size="2.15" text-anchor="start" class="note">6. BNC Ø12,5; TRS Ø6,5; USB-C 10×4,5; interruptor 8×4.</text>
+  <text x="310" y="88" font-size="2.15" text-anchor="start" class="note">7. Labio de tapa 1,6 mm; holgura 0,25 mm por lado.</text>
+  <text x="310" y="93" font-size="2.15" text-anchor="start" class="note">8. No cargar la batería sin supervisión. Ventilar si se calienta.</text>
+  <text x="310" y="98" font-size="2.15" text-anchor="start" class="note">9. El modelo CAD está en cad/build.js (Manifold).</text>
+  <text x="310" y="128" font-size="4.2" text-anchor="start" class="title">LISTA DE PIEZAS</text>
+  <line x1="310" y1="132" x2="405" y2="132" class="edge"/>
+  <line x1="310" y1="138" x2="405" y2="138" class="edge"/>
+  <text x="312" y="136" font-size="2.1" text-anchor="start" class="small">ITEM</text>
+  <text x="330" y="136" font-size="2.1" text-anchor="start" class="small">PIEZA</text>
+  <text x="397" y="136" font-size="2.1" text-anchor="end" class="small">CANT.</text>
+  <text x="313" y="143" font-size="2.1" text-anchor="start" class="small">1</text>
+  <text x="330" y="143" font-size="2.1" text-anchor="start" class="small">Carcasa inferior</text>
+  <text x="397" y="143" font-size="2.1" text-anchor="end" class="small">1</text>
+  <line x1="310" y1="145" x2="405" y2="145" class="dim"/>
+  <text x="313" y="150" font-size="2.1" text-anchor="start" class="small">2</text>
+  <text x="330" y="150" font-size="2.1" text-anchor="start" class="small">Tapa</text>
+  <text x="397" y="150" font-size="2.1" text-anchor="end" class="small">1</text>
+  <line x1="310" y1="152" x2="405" y2="152" class="dim"/>
+  <text x="313" y="157" font-size="2.1" text-anchor="start" class="small">3</text>
+  <text x="330" y="157" font-size="2.1" text-anchor="start" class="small">Inserto M3×5×4,2</text>
+  <text x="397" y="157" font-size="2.1" text-anchor="end" class="small">4</text>
+  <line x1="310" y1="159" x2="405" y2="159" class="dim"/>
+  <text x="313" y="164" font-size="2.1" text-anchor="start" class="small">4</text>
+  <text x="330" y="164" font-size="2.1" text-anchor="start" class="small">Tornillo M3×10</text>
+  <text x="397" y="164" font-size="2.1" text-anchor="end" class="small">4</text>
+  <line x1="310" y1="166" x2="405" y2="166" class="dim"/>
+  <text x="313" y="171" font-size="2.1" text-anchor="start" class="small">5</text>
+  <text x="330" y="171" font-size="2.1" text-anchor="start" class="small">BNC panel 75 Ω</text>
+  <text x="397" y="171" font-size="2.1" text-anchor="end" class="small">1</text>
+  <line x1="310" y1="173" x2="405" y2="173" class="dim"/>
+  <text x="313" y="178" font-size="2.1" text-anchor="start" class="small">6</text>
+  <text x="330" y="178" font-size="2.1" text-anchor="start" class="small">Jack TRS 3,5 mm</text>
+  <text x="397" y="178" font-size="2.1" text-anchor="end" class="small">1</text>
+  <line x1="310" y1="180" x2="405" y2="180" class="dim"/>
+  <text x="313" y="185" font-size="2.1" text-anchor="start" class="small">7</text>
+  <text x="330" y="185" font-size="2.1" text-anchor="start" class="small">USB-C panel / TP4056</text>
+  <text x="397" y="185" font-size="2.1" text-anchor="end" class="small">1</text>
+  <line x1="310" y1="187" x2="405" y2="187" class="dim"/>
+  <text x="313" y="192" font-size="2.1" text-anchor="start" class="small">8</text>
+  <text x="330" y="192" font-size="2.1" text-anchor="start" class="small">Interruptor 8×4</text>
+  <text x="397" y="192" font-size="2.1" text-anchor="end" class="small">1</text>
+  <line x1="310" y1="194" x2="405" y2="194" class="dim"/>
+  <rect x="230" y="247" width="180" height="40" rx="0" class="edge"/>
+  <line x1="230" y1="257" x2="410" y2="257" class="edge"/>
+  <line x1="230" y1="267" x2="410" y2="267" class="edge"/>
+  <line x1="230" y1="277" x2="410" y2="277" class="edge"/>
+  <line x1="340" y1="247" x2="340" y2="287" class="edge"/>
+  <line x1="370" y1="257" x2="370" y2="287" class="edge"/>
+  <text x="234" y="254" font-size="4" text-anchor="start" class="title">TIMECODE BOX · CARCASA</text>
+  <text x="336" y="254" font-size="2.6" text-anchor="end" class="small">TCB-ENC-001</text>
+  <text x="234" y="264" font-size="2.2" text-anchor="start" class="small">Material: PETG / ABS</text>
+  <text x="342" y="264" font-size="2.2" text-anchor="start" class="small">Rev: A</text>
+  <text x="234" y="274" font-size="2.2" text-anchor="start" class="small">Escala 1:1 · mm</text>
+  <text x="372" y="264" font-size="2" text-anchor="start" class="small">Fecha: 2026-12-06</text>
+  <text x="342" y="274" font-size="2.2" text-anchor="start" class="small">Hoja 1/1</text>
+  <text x="234" y="284" font-size="2.2" text-anchor="start" class="small">Diseño: Timecode Box DIY</text>
+  <text x="372" y="284" font-size="2" text-anchor="start" class="small">Tol. general ±0,2</text>
+</svg>
