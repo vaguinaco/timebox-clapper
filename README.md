@@ -44,6 +44,7 @@ documentación. La única validación pendiente es con hardware físico real.
   tablet.
 - Servidor BLE GATT con nombre `TC-BOX-XX`, etiqueta persistente y estado en vivo.
 - OLED 128×64 con nombre, estado BLE, FPS, timecode, temperatura y LTC.
+- Salida LTC por jack de 3.5 mm, con variante opcional BNC pasiva o activa 75 Ω.
 
 **Claqueta digital (PWA)**
 
@@ -109,6 +110,9 @@ Por cada caja esclava:
 | Resistencia 470 Ω | 1 | R1 del divisor (ejemplo) |
 | Resistencia 220 Ω | 1 | R2 del divisor (ejemplo) |
 | Jack TRS 3.5 mm | 1 | Salida LTC |
+| BNC hembra de panel 75 Ω | 1 | Opcional; variante BNC |
+| OPA354 o LMH6642 | 1 | Opcional; driver BNC de 75 Ω |
+| Componentes BNC | — | Ver BOM de la variante BNC |
 | Interruptor | 1 | Corte de batería |
 | Caja / soporte | 1 | Impresa en 3D o comercial |
 
@@ -116,7 +120,7 @@ Además:
 
 - Tablet Android con Chrome actualizado (Web Bluetooth).
 - Cables TRS 3.5 mm para cámara/grabadora.
-- Opcional: conector BNC si la cámara usa LTC por BNC.
+- Opcional: conector BNC y componentes de la variante BNC descrita más abajo.
 
 ---
 
@@ -128,7 +132,7 @@ Además:
 | --- | --- | --- |
 | I2C SDA | **GPIO 8** | DS3231 SDA + OLED SDA |
 | I2C SCL | **GPIO 9** | DS3231 SCL + OLED SCL |
-| LTC OUT | **GPIO 3** | Circuito atenuador → jack 3.5 mm |
+| LTC OUT | **GPIO 3** | Circuito atenuador → jack 3.5 mm / BNC opcional |
 | Alimentación | 5V / GND | Salida del TP4056 |
 
 Direcciones I2C: OLED `0x3C`, DS3231 `0x68`.
@@ -164,9 +168,137 @@ GND ─────────────────────┘
   **0.85 Vpp** con una carga de 600 Ω. Es un buen punto de partida.
 - Si usas un potenciómetro de 1 kΩ en lugar de R2, podrás ajustar el nivel en el
   set con la cámara conectada.
-- Para BNC: el vivo va al punto medio del divisor y la malla a GND.
+- Para BNC: consulta la [variante opcional de salida BNC](#variante-opcional-salida-bnc).
 - No conectes esta salida a una entrada de micrófono con *plug-in power* activo.
   Usa la entrada de timecode o configura la entrada como línea.
+
+### Variante opcional: salida BNC
+
+La caja puede incorporar una salida BNC adicional para cámaras y grabadores con
+entrada de timecode BNC. Hay dos implementaciones; elige según la impedancia de
+entrada del equipo:
+
+| Variante | Cuándo usarla | Nivel típico | Complejidad |
+| --- | --- | --- | --- |
+| BNC pasiva | Entrada de alta impedancia (≥10 kΩ) | 1.0–1.5 Vpp | Baja |
+| BNC activa 75 Ω | Entrada terminada a 75 Ω o impedancia desconocida | ~1.0 Vpp | Media |
+
+La variante activa es la recomendada para equipos de broadcast y cine. La salida
+TRS de 3.5 mm puede convivir con cualquiera de las dos, pero no paraleles las dos
+redes en el mismo conector.
+
+#### BNC pasiva (alta impedancia)
+
+Añade una segunda rama de atenuación independiente desde GPIO 3:
+
+```text
+GPIO 3 ──┬── C1 10 µF ── R1 470 Ω ──┬── TIP (TRS)
+         │                           └── R2 220 Ω ── GND
+         │
+         └── C2 10 µF ── R3 470 Ω ──┬── BNC centro
+                                     └── R4 220 Ω ── GND
+
+GND ───────────────────────────────── SLEEVE TRS + malla BNC
+```
+
+- Si solo montas BNC, puedes omitir la rama TRS.
+- C1 y C2 son el acoplamiento AC; si son electrolíticos, el positivo va hacia
+  GPIO 3.
+- R1/R3 y R2/R4 forman dos divisores independientes. Con ambas salidas conectadas
+  a cargas de alta impedancia, GPIO 3 ve aproximadamente 345 Ω, dentro de su
+  capacidad de corriente.
+- Nivel aproximado con `R1 = R3 = 470 Ω` y `R2 = R4 = 220 Ω`:
+
+| Carga en la entrada | Nivel aproximado |
+| --- | --- |
+| ≥10 kΩ (alta impedancia) | 1.05 Vpp |
+| 600 Ω | 0.84 Vpp |
+| 75 Ω | 0.35 Vpp |
+
+La versión pasiva **no sirve para entradas terminadas a 75 Ω**: el nivel cae por
+debajo de lo que suelen necesitar las cámaras. Para esos equipos usa la variante
+activa.
+
+#### BNC activa 75 Ω
+
+Buffer de línea con OPA354 (o LMH6642), alimentado a 3.3 V. Atenúa la señal del
+GPIO, la centra en Vcc/2, la amplifica ×2 y la entrega a través de una red de 75 Ω
+con terminación de compromiso:
+
+```text
+GPIO 3 ── C1 10 µF ── R1 10 kΩ ──┬── C2 100 µF ──┬── OPAMP +
+                                  │                │
+                                 R2 4.3 kΩ         R3 100 kΩ
+                                  │                │
+                                 GND              Vbias
+
+3V3 ── R4 4.7 kΩ ──┬── R5 4.7 kΩ ── GND
+                   │
+                   ├── C3 10 µF ── GND
+                   │
+                   └── Vbias
+
+OPAMP out ──┬── Rf 100 kΩ ── OPAMP −
+            │                  │
+            │                 Rg 100 kΩ ── Vbias
+            │
+            └── C4 220 µF ── Rs 47 Ω ──┬── BNC centro
+                                        └── Rp 160 Ω ── GND
+
+GND ────────────────────────────────────── BNC malla
+```
+
+BOM de la variante activa:
+
+| Componente | Valor | Notas |
+| --- | --- | --- |
+| C1 | 10 µF / 16 V | Acoplamiento de entrada; + hacia GPIO 3 |
+| R1 | 10 kΩ 1 % | Entrada del divisor |
+| R2 | 4.3 kΩ 1 % | Divisor de entrada |
+| C2 | 100 µF / 16 V | Acoplamiento hacia el op-amp; + hacia OPAMP + |
+| R3 | 100 kΩ 1 % | Polarización de OPAMP + |
+| R4, R5 | 4.7 kΩ 1 % | Divisor de Vbias |
+| C3 | 10 µF / 16 V | Filtro de Vbias; + hacia Vbias |
+| U1 | OPA354 o LMH6642 | Rail-to-rail, ≥50 mA, ≥50 MHz |
+| Rf, Rg | 100 kΩ 1 % | Ganancia ×2 |
+| C4 | 220 µF / 16 V | Acoplamiento de salida; + hacia el op-amp |
+| Rs | 47 Ω 1 % | Resistencia serie de salida |
+| Rp | 160 Ω 1 % | Terminación de compromiso |
+| C5 | 100 nF | Desacoplo de U1 |
+| C6 | 10 µF | Desacoplo de U1 |
+| BNC | Hembra de panel 75 Ω | Centro = señal, malla = GND |
+
+Cálculo de niveles:
+
+```text
+Entrada:   3.3 Vpp × 4.3 / (10 + 4.3)         ≈ 0.99 Vpp
+Ganancia:  1 + Rf / Rg = 1 + 100k / 100k      = 2
+Op-amp:    0.99 × 2                           ≈ 1.98 Vpp
+75 Ω:      1.98 × (160||75) / (47 + 160||75)  ≈ 1.03 Vpp
+Alta Z:    1.98 × 160 / (47 + 160)            ≈ 1.53 Vpp
+```
+
+Notas de montaje y ajuste:
+
+- Alimenta U1 desde **3.3 V**, no desde 5 V, para no añadir un rail ni superar los
+  niveles del GPIO. Coloca C5 y C6 junto a los pines de alimentación.
+- U1 debe ser rail-to-rail de entrada y salida y capaz de entregar al menos 50 mA.
+  No uses un op-amp lento tipo LM358: los flancos del LTC quedarían redondeados.
+- C4 elimina el offset de continua; el centro del BNC debe quedar a 0 V. Respeta
+  la polaridad: positivo hacia el op-amp.
+- Con entrada de 75 Ω el nivel queda en ~1.0 Vpp; con entrada de alta impedancia
+  sube a ~1.5 Vpp, dentro del rango habitual. Si necesitas ajustar, cambia Rp
+  entre 150 Ω y 180 Ω o R2 entre 3.9 kΩ y 4.7 kΩ.
+- Usa cable coaxial de 75 Ω y mantén el tramo hasta el BNC lo más corto posible.
+  Conecta la malla del BNC a GND en un solo punto, preferiblemente al plano de
+  masa de la placa, para evitar bucles.
+- No conectes a la vez la salida pasiva y la activa al mismo conector. Si quieres
+  seleccionar entre TRS y BNC, usa un conmutador de dos posiciones o deja ambas
+  etapas independientes y conecta solo la que vayas a usar.
+
+Esta variante es una **especificación de diseño**: todavía no se ha validado en
+un prototipo físico. Antes de usarla en rodaje, mide el nivel y comprueba el
+bloqueo de la cámara.
 
 ### Alimentación
 
@@ -527,6 +659,8 @@ producción y no altera el timecode.
 ### Nivel objetivo
 
 - Valores habituales: **1.0–1.5 Vpp** en la entrada de la cámara.
+- Entradas BNC de 75 Ω: **1.0 Vpp**. Entradas BNC de alta impedancia:
+  **1.0–1.5 Vpp**.
 - Blackmagic Pocket acepta LTC por el canal izquierdo del jack de 3.5 mm y tolera
   hasta unos 3 Vpp según Blackmagic; aun así, empieza bajo y sube.
 - Zoom F6 admite **0.2–5.0 Vpp** en su entrada de timecode de 4.6 kΩ.
@@ -540,7 +674,8 @@ con 600 Ω. Si tu cámara carga la línea, reduce R1 o aumenta R2 ligeramente.
 | --- | --- |
 | Cámara con jack 3.5 mm (BMPCC) | TIP = señal, SLEEVE = GND; el LTC va por el canal izquierdo |
 | Zoom F6 | TIP = entrada al F6, RING = salida del F6, SLEEVE = GND; para alimentar el F6 usa TIP + SLEEVE |
-| Entrada BNC | Centro = señal, malla = GND |
+| Entrada BNC de alta impedancia | Centro = señal, malla = GND; variante pasiva o activa |
+| Entrada BNC de 75 Ω | Centro = señal, malla = GND; coaxial de 75 Ω y variante activa |
 
 No uses un cable de micrófono estéreo si el anillo queda flotando o conectado a
 otra cosa: en el F6 el anillo es la salida y no debe recibir señal.
@@ -558,6 +693,18 @@ otra cosa: en el F6 el anillo es la salida y no debe recibir señal.
 Un multímetro en **V AC** puede servir de aproximación: para una onda cuadrada
 simétrica, `Vrms ≈ Vpp / 2`. Para 1.0 Vpp busca unos **0.5 V AC**. Muchos
 multímetros pierden precisión a 1 kHz, así que úsalo solo como orientación.
+
+### Salida BNC
+
+- **Pasiva:** mide en el centro del BNC con una sonda de 10 MΩ. En alta impedancia
+  debe dar **1.0–1.5 Vpp**. Si al conectar la cámara cae por debajo de ~0.5 Vpp,
+  la entrada es de 75 Ω y necesitas la variante activa.
+- **Activa 75 Ω:** termina la entrada con 75 Ω y ajusta Rp o R2 hasta medir
+  **1.0 Vpp ±10 %**. En alta impedancia quedará alrededor de 1.5 Vpp.
+- Comprueba que el centro del BNC está a **0 V DC**. Si hay offset, revisa C4 y su
+  polaridad.
+- Para 75 Ω usa cable coaxial de 75 Ω y evita derivaciones; para alta impedancia,
+  un cable corto apantallado es suficiente.
 
 ### Blackmagic Pocket 4K / 6K
 
@@ -605,6 +752,9 @@ para reajustar.
 | Web Bluetooth no disponible | HTTP sin TLS o navegador no compatible | Usa HTTPS o `localhost`; Chrome/Edge en Android, no Safari |
 | `JAM SYNC` no arranca | JSON inválido, FPS no soportado o `epoch` a cero | Mira el monitor serie; usa uno de los FPS de la tabla y un `epoch` futuro |
 | La cámara no muestra `EXT` | Nivel, cable o entrada mal configurada | Ajusta el divisor, usa el canal izquierdo y selecciona Line/Mic según corresponda |
+| BNC sin bloqueo y nivel bajo | Entrada de 75 Ω con divisor pasivo | Monta la variante BNC activa o añade un buffer |
+| BNC recorta o nivel demasiado alto | Entrada de alta impedancia con driver activo | Aumenta Rp, reduce R2 o usa la variante pasiva |
+| BNC inestable o con ruido | Falta de desacoplo o masa mal tendida | Coloca C5/C6 junto a U1, usa masa única y coaxial corto |
 | Timecode correcto pero sin audio | El LTC no se está grabando como audio | Es lo esperado: la cámara lo incrusta como metadato |
 | Deriva tras horas | Precisión del RTC o falta de re-jam | Vuelve a sincronizar; el DS3231 es de ±2 ppm típicos |
 | La PWA muestra una versión antigua | Service worker en caché | Recarga; si persiste, borra los datos del sitio o sube la versión de `CACHE_NAME` en `sw.js` |
@@ -643,6 +793,7 @@ para reajustar.
 - Conectar cajas ESP32-C3 reales y comprobar el enganche LTC en las cámaras.
 - Instalar la PWA por HTTPS en la tablet Android y probar el escaneo BLE real.
 - Calibrar el nivel de salida con la cámara/grabadora definitiva.
+- Montar y validar la variante BNC (pasiva y activa 75 Ω) con el equipo real.
 
 ---
 
