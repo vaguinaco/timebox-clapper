@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+  <style>@page { size: A3 landscape; margin: 0; } 
+  .frame { fill: none; stroke: #111; stroke-width: 0.7; }
+  .frame-thin { fill: none; stroke: #111; stroke-width: 0.25; }
+  .block { fill: #f7f7f5; stroke: #111; stroke-width: 0.5; }
+  .block-sub { fill: #ffffff; stroke: #777; stroke-width: 0.3; }
+  .edge { fill: none; stroke: #111; stroke-width: 0.45; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { fill: none; stroke: #555; stroke-width: 0.25; }
+  .hidden { fill: none; stroke: #777; stroke-width: 0.25; stroke-dasharray: 1.5 1.2; }
+  .center { fill: none; stroke: #777; stroke-width: 0.2; stroke-dasharray: 4 1 1 1; }
+  .wire { fill: none; stroke: #111; stroke-width: 0.5; stroke-linecap: round; stroke-linejoin: round; }
+  .pwr { fill: none; stroke: #c0392b; stroke-width: 0.55; stroke-linecap: round; }
+  .pwr-3v3 { fill: none; stroke: #d68910; stroke-width: 0.55; stroke-linecap: round; }
+  .gnd { fill: none; stroke: #333; stroke-width: 0.5; stroke-linecap: round; }
+  .sda { fill: none; stroke: #2f6fb0; stroke-width: 0.55; stroke-linecap: round; }
+  .scl { fill: none; stroke: #3f8f5f; stroke-width: 0.55; stroke-linecap: round; }
+  .ltc { fill: none; stroke: #b8860b; stroke-width: 0.55; stroke-linecap: round; }
+  .usb { fill: none; stroke: #7a4fa0; stroke-width: 0.55; stroke-linecap: round; }
+  .bias { fill: none; stroke: #8e44ad; stroke-width: 0.5; stroke-linecap: round; }
+  .title { fill: #111; font-family: "Segoe UI", Arial, sans-serif; font-weight: 700; }
+  .block-title { fill: #111; font-family: "Segoe UI", Arial, sans-serif; font-weight: 700; }
+  .txt { fill: #111; font-family: "Segoe UI", Arial, sans-serif; }
+  .small { fill: #333; font-family: "Segoe UI", Arial, sans-serif; }
+  .note { fill: #333; font-family: "Segoe UI", Arial, sans-serif; }
+  .net { font-family: Consolas, "Courier New", monospace; font-weight: 700; }
+  .net-pwr { fill: #c0392b; }
+  .net-3v3 { fill: #b9770e; }
+  .net-gnd { fill: #333333; }
+  .net-sda { fill: #2f6fb0; }
+  .net-scl { fill: #2e7d4f; }
+  .net-ltc { fill: #9a6a00; }
+  .net-usb { fill: #6c3483; }
+  .net-bias { fill: #7d3c98; }
+</style>
+  <rect width="420" height="297" fill="#ffffff"/>
+  <rect x="10" y="10" width="400" height="277" rx="0" class="frame"/>
+  <rect x="12" y="12" width="396" height="273" rx="0" class="frame-thin"/>
+  <text x="20" y="26" font-size="5.2" text-anchor="start" class="title">PLANO DE CONEXIONES · TIMECODE BOX</text>
+  <text x="20" y="33" font-size="2.6" text-anchor="start" class="small">Nodo esclavo ESP32-C3 · LTC · BLE · RTC · Hoja 1/2</text>
+  <rect x="20" y="48" width="90" height="62" rx="2" class="block"/>
+  <text x="65" y="58" font-size="3.4" text-anchor="middle" class="block-title">DS3231</text>
+  <text x="65" y="64" font-size="2.2" text-anchor="middle" class="small">RTC TCXO · 0x68</text>
+  <text x="65" y="69" font-size="2.2" text-anchor="middle" class="small">CR2032 en placa</text>
+  <line x1="110" y1="60" x2="117" y2="60" class="pwr-3v3"/>
+  <text x="108" y="60.8" font-size="2" text-anchor="end" class="small">VCC</text>
+  <text x="118.5" y="60.8" font-size="2.4" text-anchor="start" class="net net-3v3">+3V3</text>
+  <line x1="110" y1="72" x2="117" y2="72" class="gnd"/>
+  <text x="108" y="72.8" font-size="2" text-anchor="end" class="small">GND</text>
+  <text x="118.5" y="72.8" font-size="2.4" text-anchor="start" class="net net-gnd">GND</text>
+  <line x1="110" y1="84" x2="117" y2="84" class="sda"/>
+  <text x="108" y="84.8" font-size="2" text-anchor="end" class="small">SDA</text>
+  <text x="118.5" y="84.8" font-size="2.4" text-anchor="start" class="net net-sda">SDA</text>
+  <line x1="110" y1="96" x2="117" y2="96" class="scl"/>
+  <text x="108" y="96.8" font-size="2" text-anchor="end" class="small">SCL</text>
+  <text x="118.5" y="96.8" font-size="2.4" text-anchor="start" class="net net-scl">SCL</text>
+  <line x1="110" y1="108" x2="117" y2="108" class="thin"/>
+  <text x="108" y="108.8" font-size="2" text-anchor="end" class="small">SQW/32K</text>
+  <text x="118.5" y="108.8" font-size="2.4" text-anchor="start" class="net net-gnd">NC</text>
+  <rect x="20" y="125" width="90" height="55" rx="2" class="block"/>
+  <text x="65" y="135" font-size="3.4" text-anchor="middle" class="block-title">OLED SSD1306</text>
+  <text x="65" y="141" font-size="2.2" text-anchor="middle" class="small">128 × 64 · 0x3C</text>
+  <text x="65" y="146" font-size="2.2" text-anchor="middle" class="small">I2C</text>
+  <line x1="110" y1="137" x2="117" y2="137" class="gnd"/>
+  <text x="108" y="137.8" font-size="2" text-anchor="end" class="small">GND</text>
+  <text x="118.5" y="137.8" font-size="2.4" text-anchor="start" class="net net-gnd">GND</text>
+  <line x1="110" y1="147" x2="117" y2="147" class="pwr-3v3"/>
+  <text x="108" y="147.8" font-size="2" text-anchor="end" class="small">VCC</text>
+  <text x="118.5" y="147.8" font-size="2.4" text-anchor="start" class="net net-3v3">+3V3</text>
+  <line x1="110" y1="157" x2="117" y2="157" class="sda"/>
+  <text x="108" y="157.8" font-size="2" text-anchor="end" class="small">SDA</text>
+  <text x="118.5" y="157.8" font-size="2.4" text-anchor="start" class="net net-sda">SDA</text>
+  <line x1="110" y1="167" x2="117" y2="167" class="scl"/>
+  <text x="108" y="167.8" font-size="2" text-anchor="end" class="small">SCL</text>
+  <text x="118.5" y="167.8" font-size="2.4" text-anchor="start" class="net net-scl">SCL</text>
+  <rect x="155" y="48" width="100" height="100" rx="2" class="block"/>
+  <text x="205" y="58" font-size="3.4" text-anchor="middle" class="block-title">ESP32-C3</text>
+  <text x="205" y="64" font-size="2.2" text-anchor="middle" class="small">SuperMini / Zero</text>
+  <text x="205" y="69" font-size="2.2" text-anchor="middle" class="small">BLE + RMT LTC</text>
+  <text x="205" y="55" font-size="2" text-anchor="middle" class="small">USB-C solo programación</text>
+  <line x1="148" y1="60" x2="155" y2="60" class="pwr"/>
+  <text x="157" y="60.8" font-size="2" text-anchor="start" class="small">5V</text>
+  <text x="146.5" y="60.8" font-size="2.4" text-anchor="end" class="net net-pwr">+5V_SW</text>
+  <line x1="148" y1="72" x2="155" y2="72" class="gnd"/>
+  <text x="157" y="72.8" font-size="2" text-anchor="start" class="small">GND</text>
+  <text x="146.5" y="72.8" font-size="2.4" text-anchor="end" class="net net-gnd">GND</text>
+  <line x1="148" y1="84" x2="155" y2="84" class="pwr-3v3"/>
+  <text x="157" y="84.8" font-size="2" text-anchor="start" class="small">3V3</text>
+  <text x="146.5" y="84.8" font-size="2.4" text-anchor="end" class="net net-3v3">+3V3</text>
+  <line x1="255" y1="100" x2="262" y2="100" class="sda"/>
+  <text x="253" y="100.8" font-size="2" text-anchor="end" class="small">GPIO8 / SDA</text>
+  <text x="263.5" y="100.8" font-size="2.4" text-anchor="start" class="net net-sda">SDA</text>
+  <line x1="255" y1="114" x2="262" y2="114" class="scl"/>
+  <text x="253" y="114.8" font-size="2" text-anchor="end" class="small">GPIO9 / SCL</text>
+  <text x="263.5" y="114.8" font-size="2.4" text-anchor="start" class="net net-scl">SCL</text>
+  <line x1="255" y1="128" x2="262" y2="128" class="ltc"/>
+  <text x="253" y="128.8" font-size="2" text-anchor="end" class="small">GPIO3 / LTC</text>
+  <text x="263.5" y="128.8" font-size="2.4" text-anchor="start" class="net net-ltc">LTC</text>
+  <rect x="285" y="48" width="115" height="82" rx="2" class="block"/>
+  <text x="342" y="57" font-size="3.4" text-anchor="middle" class="block-title">RED LTC</text>
+  <text x="342" y="63" font-size="2.1" text-anchor="middle" class="small">TRS + BNC pasiva opcional</text>
+  <text x="289" y="71" font-size="2.4" text-anchor="start" class="net net-ltc">LTC</text>
+  <line x1="289" y1="78" x2="302" y2="78" class="ltc"/>
+  <line x1="305.1" y1="74.5" x2="305.1" y2="81.5" class="edge"/>
+  <line x1="306.9" y1="74.5" x2="306.9" y2="81.5" class="edge"/>
+  <line x1="302.1" y1="78" x2="305.1" y2="78" class="edge"/>
+  <line x1="306.9" y1="78" x2="309.9" y2="78" class="edge"/>
+  <text x="306" y="73.3" font-size="2.1" text-anchor="middle" class="small">C1 10 µF</text>
+  <text x="300" y="74" font-size="2" text-anchor="middle" class="small">+</text>
+  <line x1="309" y1="78" x2="317" y2="78" class="ltc"/>
+  <rect x="317.5" y="76.3" width="9" height="3.4" rx="0" class="edge"/>
+  <text x="322" y="75.1" font-size="2.1" text-anchor="middle" class="small">R1 470 Ω</text>
+  <line x1="326.5" y1="78" x2="340" y2="78" class="ltc"/>
+  <rect x="338.3" y="82.5" width="3.4" height="9" rx="0" class="edge"/>
+  <text x="342.9" y="87.8" font-size="2.1" text-anchor="start" class="small">R2 220 Ω</text>
+  <line x1="340" y1="78" x2="340" y2="82.5" class="ltc"/>
+  <line x1="340" y1="91.5" x2="340" y2="94" class="ltc"/>
+  <line x1="340" y1="94" x2="340" y2="96.2" class="gnd"/>
+  <line x1="338" y1="96.2" x2="342" y2="96.2" class="gnd"/>
+  <line x1="338.6666666666667" y1="97.28" x2="341.3333333333333" y2="97.28" class="gnd"/>
+  <line x1="339.3333333333333" y1="98.36" x2="340.6666666666667" y2="98.36" class="gnd"/>
+  <line x1="340" y1="78" x2="366" y2="78" class="ltc"/>
+  <text x="368" y="78.8" font-size="2.4" text-anchor="start" class="net net-ltc">LTC_OUT</text>
+  <rect x="288" y="97" width="109" height="31" rx="1.5" class="hidden"/>
+  <circle cx="289" cy="78" r="1.1" class="edge"/>
+  <line x1="289" y1="78" x2="289" y2="108" class="ltc"/>
+  <text x="395" y="100" font-size="1.9" text-anchor="end" class="small">opcional alta Z</text>
+  <line x1="289" y1="108" x2="302" y2="108" class="ltc"/>
+  <line x1="305.1" y1="104.5" x2="305.1" y2="111.5" class="edge"/>
+  <line x1="306.9" y1="104.5" x2="306.9" y2="111.5" class="edge"/>
+  <line x1="302.1" y1="108" x2="305.1" y2="108" class="edge"/>
+  <line x1="306.9" y1="108" x2="309.9" y2="108" class="edge"/>
+  <text x="306" y="103.3" font-size="2.1" text-anchor="middle" class="small">C2 10 µF</text>
+  <text x="300" y="104" font-size="2" text-anchor="middle" class="small">+</text>
+  <line x1="309" y1="108" x2="317" y2="108" class="ltc"/>
+  <rect x="317.5" y="106.3" width="9" height="3.4" rx="0" class="edge"/>
+  <text x="322" y="105.1" font-size="2.1" text-anchor="middle" class="small">R3 470 Ω</text>
+  <line x1="326.5" y1="108" x2="340" y2="108" class="ltc"/>
+  <rect x="338.3" y="112.5" width="3.4" height="9" rx="0" class="edge"/>
+  <text x="342.9" y="117.8" font-size="2.1" text-anchor="start" class="small">R4 220 Ω</text>
+  <line x1="340" y1="108" x2="340" y2="112.5" class="ltc"/>
+  <line x1="340" y1="121.5" x2="340" y2="124" class="ltc"/>
+  <line x1="340" y1="124" x2="340" y2="126.2" class="gnd"/>
+  <line x1="338" y1="126.2" x2="342" y2="126.2" class="gnd"/>
+  <line x1="338.6666666666667" y1="127.28" x2="341.3333333333333" y2="127.28" class="gnd"/>
+  <line x1="339.3333333333333" y1="128.36" x2="340.6666666666667" y2="128.36" class="gnd"/>
+  <line x1="340" y1="108" x2="366" y2="108" class="ltc"/>
+  <text x="368" y="108.8" font-size="2.4" text-anchor="start" class="net net-ltc">LTC_OUT_BNC</text>
+  <text x="289" y="126" font-size="1.9" text-anchor="start" class="small">Para 75 Ω usar hoja 2</text>
+  <rect x="285" y="133" width="45" height="54" rx="2" class="block"/>
+  <text x="307.5" y="143" font-size="3.4" text-anchor="middle" class="block-title">TRS 3.5</text>
+  <text x="307.5" y="149" font-size="2.2" text-anchor="middle" class="small">salida LTC</text>
+  <text x="307.5" y="154" font-size="2.2" text-anchor="middle" class="small">TIP / RING / SLEEVE</text>
+  <line x1="278" y1="155" x2="285" y2="155" class="ltc"/>
+  <text x="287" y="155.8" font-size="2" text-anchor="start" class="small">TIP</text>
+  <text x="276.5" y="155.8" font-size="2.4" text-anchor="end" class="net net-ltc">LTC_OUT</text>
+  <line x1="278" y1="167" x2="285" y2="167" class="thin"/>
+  <text x="287" y="167.8" font-size="2" text-anchor="start" class="small">RING</text>
+  <text x="276.5" y="167.8" font-size="2.4" text-anchor="end" class="net net-gnd">NC</text>
+  <line x1="278" y1="179" x2="285" y2="179" class="gnd"/>
+  <text x="287" y="179.8" font-size="2" text-anchor="start" class="small">SLEEVE</text>
+  <text x="276.5" y="179.8" font-size="2.4" text-anchor="end" class="net net-gnd">GND</text>
+  <rect x="345" y="133" width="55" height="54" rx="2" class="block"/>
+  <text x="372.5" y="143" font-size="3.4" text-anchor="middle" class="block-title">BNC 75 Ω</text>
+  <text x="372.5" y="149" font-size="2.2" text-anchor="middle" class="small">opcional</text>
+  <text x="372.5" y="154" font-size="2.2" text-anchor="middle" class="small">pasiva o activa</text>
+  <line x1="338" y1="158" x2="345" y2="158" class="ltc"/>
+  <text x="347" y="158.8" font-size="2" text-anchor="start" class="small">CENTRO</text>
+  <text x="336.5" y="158.8" font-size="2.4" text-anchor="end" class="net net-ltc">LTC_OUT_BNC</text>
+  <line x1="338" y1="178" x2="345" y2="178" class="gnd"/>
+  <text x="347" y="178.8" font-size="2" text-anchor="start" class="small">MALLA</text>
+  <text x="336.5" y="178.8" font-size="2.4" text-anchor="end" class="net net-gnd">GND</text>
+  <circle cx="370" cy="178" r="8" class="edge"/>
+  <circle cx="370" cy="178" r="2.5" class="edge"/>
+  <rect x="20" y="175" width="80" height="42" rx="2" class="block"/>
+  <text x="60" y="185" font-size="3.4" text-anchor="middle" class="block-title">USB-C</text>
+  <text x="60" y="191" font-size="2.2" text-anchor="middle" class="small">carga 5 V</text>
+  <text x="60" y="196" font-size="2.2" text-anchor="middle" class="small">CC: 5,1 kΩ a GND</text>
+  <line x1="100" y1="187" x2="107" y2="187" class="usb"/>
+  <text x="98" y="187.8" font-size="2" text-anchor="end" class="small">VBUS</text>
+  <text x="108.5" y="187.8" font-size="2.4" text-anchor="start" class="net net-usb">USB_5V</text>
+  <line x1="100" y1="197" x2="107" y2="197" class="gnd"/>
+  <text x="98" y="197.8" font-size="2" text-anchor="end" class="small">GND</text>
+  <text x="108.5" y="197.8" font-size="2.4" text-anchor="start" class="net net-gnd">GND</text>
+  <line x1="100" y1="207" x2="107" y2="207" class="thin"/>
+  <text x="98" y="207.8" font-size="2" text-anchor="end" class="small">CC1</text>
+  <line x1="100" y1="215" x2="107" y2="215" class="thin"/>
+  <text x="98" y="215.8" font-size="2" text-anchor="end" class="small">CC2</text>
+  <rect x="125" y="175" width="90" height="52" rx="2" class="block"/>
+  <text x="170" y="185" font-size="3.4" text-anchor="middle" class="block-title">TP4056</text>
+  <text x="170" y="191" font-size="2.2" text-anchor="middle" class="small">carga LiPo + protección</text>
+  <text x="170" y="196" font-size="2.2" text-anchor="middle" class="small">1 A máx.</text>
+  <line x1="118" y1="187" x2="125" y2="187" class="usb"/>
+  <text x="127" y="187.8" font-size="2" text-anchor="start" class="small">IN+</text>
+  <text x="116.5" y="187.8" font-size="2.4" text-anchor="end" class="net net-usb">USB_5V</text>
+  <line x1="118" y1="199" x2="125" y2="199" class="gnd"/>
+  <text x="127" y="199.8" font-size="2" text-anchor="start" class="small">IN−</text>
+  <text x="116.5" y="199.8" font-size="2.4" text-anchor="end" class="net net-gnd">GND</text>
+  <line x1="215" y1="187" x2="222" y2="187" class="pwr"/>
+  <text x="213" y="187.8" font-size="2" text-anchor="end" class="small">OUT+</text>
+  <text x="223.5" y="187.8" font-size="2.4" text-anchor="start" class="net net-pwr">+5V_TP</text>
+  <line x1="215" y1="199" x2="222" y2="199" class="gnd"/>
+  <text x="213" y="199.8" font-size="2" text-anchor="end" class="small">OUT−</text>
+  <text x="223.5" y="199.8" font-size="2.4" text-anchor="start" class="net net-gnd">GND</text>
+  <line x1="145" y1="227" x2="145" y2="234" class="pwr"/>
+  <text x="145" y="225" font-size="2" text-anchor="middle" class="small">B+</text>
+  <text x="145" y="236.5" font-size="2.4" text-anchor="middle" class="net net-pwr">VBAT+</text>
+  <line x1="175" y1="227" x2="175" y2="234" class="gnd"/>
+  <text x="175" y="225" font-size="2" text-anchor="middle" class="small">B−</text>
+  <text x="175" y="236.5" font-size="2.4" text-anchor="middle" class="net net-gnd">VBAT−</text>
+  <rect x="240" y="192" width="70" height="38" rx="2" class="block"/>
+  <text x="275" y="202" font-size="3.4" text-anchor="middle" class="block-title">LiPo 3.7 V</text>
+  <text x="275" y="208" font-size="2.2" text-anchor="middle" class="small">500–2000 mAh</text>
+  <text x="275" y="213" font-size="2.2" text-anchor="middle" class="small">con protección</text>
+  <line x1="233" y1="210" x2="240" y2="210" class="pwr"/>
+  <text x="242" y="210.8" font-size="2" text-anchor="start" class="small">+</text>
+  <text x="231.5" y="210.8" font-size="2.4" text-anchor="end" class="net net-pwr">VBAT+</text>
+  <line x1="233" y1="222" x2="240" y2="222" class="gnd"/>
+  <text x="242" y="222.8" font-size="2" text-anchor="start" class="small">−</text>
+  <text x="231.5" y="222.8" font-size="2.4" text-anchor="end" class="net net-gnd">VBAT−</text>
+  <rect x="195" y="150" width="50" height="22" rx="2" class="block"/>
+  <text x="220" y="160" font-size="3.4" text-anchor="middle" class="block-title">ON/OFF</text>
+  <text x="220" y="166" font-size="2.2" text-anchor="middle" class="small">SPST ≥ 1 A</text>
+  <line x1="188" y1="161" x2="195" y2="161" class="pwr"/>
+  <text x="197" y="161.8" font-size="2" text-anchor="start" class="small">IN</text>
+  <text x="186.5" y="161.8" font-size="2.4" text-anchor="end" class="net net-pwr">+5V_TP</text>
+  <line x1="245" y1="161" x2="252" y2="161" class="pwr"/>
+  <text x="243" y="161.8" font-size="2" text-anchor="end" class="small">OUT</text>
+  <text x="253.5" y="161.8" font-size="2.4" text-anchor="start" class="net net-pwr">+5V_SW</text>
+  <text x="20" y="242" font-size="3" text-anchor="start" class="block-title">TABLA DE CONEXIONES (resumen)</text>
+  <line x1="20" y1="245" x2="220" y2="245" class="edge"/>
+  <text x="22" y="249" font-size="1.9" text-anchor="start" class="net net-pwr">+5V_TP</text>
+  <text x="55" y="249" font-size="1.9" text-anchor="start" class="small">TP4056 OUT+ → interruptor IN</text>
+  <line x1="20" y1="250" x2="220" y2="250" class="thin"/>
+  <text x="22" y="252.5" font-size="1.9" text-anchor="start" class="net net-pwr">+5V_SW</text>
+  <text x="55" y="252.5" font-size="1.9" text-anchor="start" class="small">interruptor OUT → ESP32 5V</text>
+  <line x1="20" y1="253.5" x2="220" y2="253.5" class="thin"/>
+  <text x="22" y="256" font-size="1.9" text-anchor="start" class="net net-pwr">+3V3</text>
+  <text x="55" y="256" font-size="1.9" text-anchor="start" class="small">ESP32 3V3 → DS3231 VCC / OLED VCC / BNC activa V+</text>
+  <line x1="20" y1="257" x2="220" y2="257" class="thin"/>
+  <text x="22" y="259.5" font-size="1.9" text-anchor="start" class="net net-pwr">GND</text>
+  <text x="55" y="259.5" font-size="1.9" text-anchor="start" class="small">TP4056 OUT−, ESP32, DS3231, OLED, TRS sleeve, BNC malla</text>
+  <line x1="20" y1="260.5" x2="220" y2="260.5" class="thin"/>
+  <text x="22" y="263" font-size="1.9" text-anchor="start" class="net net-pwr">SDA</text>
+  <text x="55" y="263" font-size="1.9" text-anchor="start" class="small">ESP32 GPIO8 ↔ DS3231 SDA ↔ OLED SDA</text>
+  <line x1="20" y1="264" x2="220" y2="264" class="thin"/>
+  <text x="22" y="266.5" font-size="1.9" text-anchor="start" class="net net-pwr">SCL</text>
+  <text x="55" y="266.5" font-size="1.9" text-anchor="start" class="small">ESP32 GPIO9 ↔ DS3231 SCL ↔ OLED SCL</text>
+  <line x1="20" y1="267.5" x2="220" y2="267.5" class="thin"/>
+  <text x="22" y="270" font-size="1.9" text-anchor="start" class="net net-pwr">LTC</text>
+  <text x="55" y="270" font-size="1.9" text-anchor="start" class="small">ESP32 GPIO3 → C1/R1 y C2/R3</text>
+  <line x1="20" y1="271" x2="220" y2="271" class="thin"/>
+  <text x="22" y="273.5" font-size="1.9" text-anchor="start" class="net net-pwr">LTC_OUT</text>
+  <text x="55" y="273.5" font-size="1.9" text-anchor="start" class="small">nodo R1/R2 → TIP TRS; LTC_OUT_BNC → centro BNC</text>
+  <line x1="20" y1="274.5" x2="220" y2="274.5" class="thin"/>
+  <text x="22" y="277" font-size="1.9" text-anchor="start" class="net net-pwr">VBAT±</text>
+  <text x="55" y="277" font-size="1.9" text-anchor="start" class="small">LiPo +/− ↔ TP4056 B+/B−</text>
+  <line x1="20" y1="278" x2="220" y2="278" class="thin"/>
+  <text x="22" y="280.5" font-size="1.9" text-anchor="start" class="net net-pwr">USB_5V</text>
+  <text x="55" y="280.5" font-size="1.9" text-anchor="start" class="small">USB-C VBUS → TP4056 IN+ · GND común</text>
+  <line x1="20" y1="281.5" x2="220" y2="281.5" class="thin"/>
+  <text x="20" y="284" font-size="1.8" text-anchor="start" class="note">I2C: una sola pareja de pull-ups 4,7 kΩ a 3V3. No cargar el ESP32 y el TP4056 por USB a la vez.</text>
+  <rect x="230" y="247" width="180" height="40" rx="0" class="edge"/>
+  <line x1="230" y1="257" x2="410" y2="257" class="edge"/>
+  <line x1="230" y1="267" x2="410" y2="267" class="edge"/>
+  <line x1="230" y1="277" x2="410" y2="277" class="edge"/>
+  <line x1="340" y1="247" x2="340" y2="287" class="edge"/>
+  <line x1="370" y1="257" x2="370" y2="287" class="edge"/>
+  <text x="234" y="254" font-size="4" text-anchor="start" class="title">TIMECODE BOX · CONEXIONES</text>
+  <text x="336" y="254" font-size="2.6" text-anchor="end" class="small">TCB-ELE-001</text>
+  <text x="234" y="264" font-size="2.2" text-anchor="start" class="small">Hoja 1/2 · Alimentación, I2C y LTC</text>
+  <text x="342" y="264" font-size="2.2" text-anchor="start" class="small">Rev: A</text>
+  <text x="234" y="274" font-size="2.2" text-anchor="start" class="small">Escala: N/A · mm</text>
+  <text x="372" y="264" font-size="2" text-anchor="start" class="small">Fecha: 2026-12-06</text>
+  <text x="342" y="274" font-size="2.2" text-anchor="start" class="small">Hoja 1/2</text>
+  <text x="234" y="284" font-size="2.2" text-anchor="start" class="small">Diseño: Timecode Box DIY</text>
+  <text x="372" y="284" font-size="2" text-anchor="start" class="small">TP4056: 1 A máx.</text>
+</svg>

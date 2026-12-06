@@ -1,0 +1,9 @@
+{
+  "name": "timecode-box-electronics",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Planos eléctricos y conexiones pin a pin del Timecode Box",
+  "scripts": {
+    "draw": "node draw-esquema.js && node draw-bnc-activa.js"
+  }
+}

@@ -26,6 +26,7 @@ documentación. La única validación pendiente es con hardware físico real.
 - [Validación realizada](#validación-realizada)
 - [Renders conceptuales](#renders-conceptuales)
 - [CAD y plano mecánico](#cad-y-plano-mecánico)
+- [Esquema eléctrico](#esquema-eléctrico)
 - [Licencia](#licencia)
 
 ---
@@ -76,6 +77,10 @@ codigo/
 │   ├── stl/                      Carcasa inferior y tapa
 │   ├── plano-mecanico.pdf        Plano A3 1:1
 │   └── README.md                 Notas de impresión y montaje
+├── electronics/                  Esquema eléctrico y conexiones
+│   ├── esquema-conexiones.pdf    Hoja 1/2: alimentación, I2C y LTC
+│   ├── esquema-bnc-activa.pdf    Hoja 2/2: driver BNC 75 Ω
+│   └── conexiones-pin-a-pin.md   Tabla completa de conexiones
 ├── firmware/
 │   ├── platformio.ini            Configuración de PlatformIO
 │   ├── include/
@@ -806,6 +811,14 @@ para reajustar.
 - Plano A3 a escala 1:1 con PDF de 420 × 297 mm, notas de impresión y BOM.
 - Validación reproducible con `cd cad && npm run all`.
 
+### Electrónica
+
+- Dos hojas A3: conexiones principales y driver BNC activo 75 Ω.
+- Tabla pin a pin completa, contrastada con `config.h`: GPIO8 = SDA,
+  GPIO9 = SCL, GPIO3 = LTC.
+- Pinout del OPA354, cálculos de nivel y BOM de la variante activa.
+- PDFs, SVG editables y PNG de ambas hojas.
+
 ### Pendiente con hardware físico
 
 - Conectar cajas ESP32-C3 reales y comprobar el enganche LTC en las cámaras.
@@ -863,6 +876,40 @@ El plano está a escala 1:1, con notas de impresión y lista de piezas.
 > El CAD es un diseño de referencia: imprime una prueba y comprueba las
 > tolerancias de tus módulos y conectores concretos antes de fabricar varias
 > unidades.
+
+---
+
+## Esquema eléctrico
+
+El plano de conexiones pin a pin está en [`electronics/`](electronics/README.md).
+
+- **Hoja 1/2 — Alimentación, I2C y LTC:**
+  [PDF](electronics/esquema-conexiones.pdf) ·
+  [SVG](electronics/esquema-conexiones.svg) ·
+  [PNG](electronics/esquema-conexiones.png).
+- **Hoja 2/2 — Driver BNC activo 75 Ω:**
+  [PDF](electronics/esquema-bnc-activa.pdf) ·
+  [SVG](electronics/esquema-bnc-activa.svg) ·
+  [PNG](electronics/esquema-bnc-activa.png).
+- **Tabla completa:**
+  [`electronics/conexiones-pin-a-pin.md`](electronics/conexiones-pin-a-pin.md).
+
+![Hoja 1: alimentación, I2C y LTC](electronics/esquema-conexiones.png)
+
+![Hoja 2: driver BNC activo 75 Ω](electronics/esquema-bnc-activa.png)
+
+Incluye:
+
+- Cadena USB-C → TP4056 → LiPo → interruptor → ESP32-C3.
+- Bus I2C con DS3231 y OLED, direcciones y pull-ups.
+- Salida LTC por TRS 3,5 mm con divisor 470/220 Ω.
+- Variante BNC pasiva para alta impedancia.
+- Variante BNC activa 75 Ω con OPA354/LMH6642, BOM y cálculos de nivel.
+- Comprobaciones previas y avisos de polaridad, CR2032 y alimentación USB.
+
+> El esquema está contrastado con el firmware: **GPIO8 = SDA**, **GPIO9 = SCL**
+> y **GPIO3 = LTC**. La variante BNC activa sigue siendo una especificación de
+> diseño pendiente de medida física.
 
 ---
 

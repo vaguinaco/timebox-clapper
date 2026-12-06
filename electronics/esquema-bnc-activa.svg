@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+  <style>@page { size: A3 landscape; margin: 0; } 
+  .frame { fill: none; stroke: #111; stroke-width: 0.7; }
+  .frame-thin { fill: none; stroke: #111; stroke-width: 0.25; }
+  .block { fill: #f7f7f5; stroke: #111; stroke-width: 0.5; }
+  .block-sub { fill: #ffffff; stroke: #777; stroke-width: 0.3; }
+  .edge { fill: none; stroke: #111; stroke-width: 0.45; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { fill: none; stroke: #555; stroke-width: 0.25; }
+  .hidden { fill: none; stroke: #777; stroke-width: 0.25; stroke-dasharray: 1.5 1.2; }
+  .center { fill: none; stroke: #777; stroke-width: 0.2; stroke-dasharray: 4 1 1 1; }
+  .wire { fill: none; stroke: #111; stroke-width: 0.5; stroke-linecap: round; stroke-linejoin: round; }
+  .pwr { fill: none; stroke: #c0392b; stroke-width: 0.55; stroke-linecap: round; }
+  .pwr-3v3 { fill: none; stroke: #d68910; stroke-width: 0.55; stroke-linecap: round; }
+  .gnd { fill: none; stroke: #333; stroke-width: 0.5; stroke-linecap: round; }
+  .sda { fill: none; stroke: #2f6fb0; stroke-width: 0.55; stroke-linecap: round; }
+  .scl { fill: none; stroke: #3f8f5f; stroke-width: 0.55; stroke-linecap: round; }
+  .ltc { fill: none; stroke: #b8860b; stroke-width: 0.55; stroke-linecap: round; }
+  .usb { fill: none; stroke: #7a4fa0; stroke-width: 0.55; stroke-linecap: round; }
+  .bias { fill: none; stroke: #8e44ad; stroke-width: 0.5; stroke-linecap: round; }
+  .title { fill: #111; font-family: "Segoe UI", Arial, sans-serif; font-weight: 700; }
+  .block-title { fill: #111; font-family: "Segoe UI", Arial, sans-serif; font-weight: 700; }
+  .txt { fill: #111; font-family: "Segoe UI", Arial, sans-serif; }
+  .small { fill: #333; font-family: "Segoe UI", Arial, sans-serif; }
+  .note { fill: #333; font-family: "Segoe UI", Arial, sans-serif; }
+  .net { font-family: Consolas, "Courier New", monospace; font-weight: 700; }
+  .net-pwr { fill: #c0392b; }
+  .net-3v3 { fill: #b9770e; }
+  .net-gnd { fill: #333333; }
+  .net-sda { fill: #2f6fb0; }
+  .net-scl { fill: #2e7d4f; }
+  .net-ltc { fill: #9a6a00; }
+  .net-usb { fill: #6c3483; }
+  .net-bias { fill: #7d3c98; }
+</style>
+  <rect width="420" height="297" fill="#ffffff"/>
+  <rect x="10" y="10" width="400" height="277" rx="0" class="frame"/>
+  <rect x="12" y="12" width="396" height="273" rx="0" class="frame-thin"/>
+  <text x="20" y="26" font-size="5.2" text-anchor="start" class="title">HOJA 2 · SALIDA BNC ACTIVA 75 Ω</text>
+  <text x="20" y="33" font-size="2.6" text-anchor="start" class="small">Variante opcional · OPA354 / LMH6642 · alimentación 3,3 V</text>
+  <text x="25" y="98" font-size="2.4" text-anchor="start" class="net net-ltc">LTC</text>
+  <line x1="25" y1="105" x2="40" y2="105" class="ltc"/>
+  <line x1="44.1" y1="101.5" x2="44.1" y2="108.5" class="edge"/>
+  <line x1="45.9" y1="101.5" x2="45.9" y2="108.5" class="edge"/>
+  <line x1="41.1" y1="105" x2="44.1" y2="105" class="edge"/>
+  <line x1="45.9" y1="105" x2="48.9" y2="105" class="edge"/>
+  <text x="45" y="100.3" font-size="2.1" text-anchor="middle" class="small">C1 10 µF</text>
+  <text x="40" y="101" font-size="2" text-anchor="middle" class="small">+</text>
+  <line x1="48" y1="105" x2="60" y2="105" class="ltc"/>
+  <rect x="61.5" y="103.3" width="9" height="3.4" rx="0" class="edge"/>
+  <text x="66" y="102.1" font-size="2.1" text-anchor="middle" class="small">R1 10 kΩ</text>
+  <line x1="70.5" y1="105" x2="88" y2="105" class="ltc"/>
+  <text x="88" y="99" font-size="2.4" text-anchor="start" class="net net-ltc">LTC_ATT</text>
+  <rect x="86.3" y="115.5" width="3.4" height="9" rx="0" class="edge"/>
+  <text x="90.9" y="120.8" font-size="2.1" text-anchor="start" class="small">R2 4,3 kΩ</text>
+  <line x1="88" y1="105" x2="88" y2="115.5" class="ltc"/>
+  <line x1="88" y1="124.5" x2="88" y2="132" class="ltc"/>
+  <line x1="88" y1="132" x2="88" y2="134.2" class="gnd"/>
+  <line x1="86" y1="134.2" x2="90" y2="134.2" class="gnd"/>
+  <line x1="86.66666666666667" y1="135.28" x2="89.33333333333333" y2="135.28" class="gnd"/>
+  <line x1="87.33333333333333" y1="136.36" x2="88.66666666666667" y2="136.36" class="gnd"/>
+  <line x1="105.1" y1="101.5" x2="105.1" y2="108.5" class="edge"/>
+  <line x1="106.9" y1="101.5" x2="106.9" y2="108.5" class="edge"/>
+  <line x1="102.1" y1="105" x2="105.1" y2="105" class="edge"/>
+  <line x1="106.9" y1="105" x2="109.9" y2="105" class="edge"/>
+  <text x="106" y="100.3" font-size="2.1" text-anchor="middle" class="small">C2 100 µF</text>
+  <text x="112" y="101" font-size="2" text-anchor="middle" class="small">+</text>
+  <line x1="88" y1="105" x2="103" y2="105" class="ltc"/>
+  <line x1="109" y1="105" x2="128" y2="105" class="ltc"/>
+  <rect x="126.3" y="88.5" width="3.4" height="9" rx="0" class="edge"/>
+  <text x="130.89999999999998" y="93.8" font-size="2.1" text-anchor="start" class="small">R3 100 kΩ</text>
+  <line x1="128" y1="105" x2="128" y2="97.5" class="bias"/>
+  <line x1="128" y1="88.5" x2="128" y2="80" class="bias"/>
+  <text x="128" y="77" font-size="2.4" text-anchor="middle" class="net net-bias">VBIAS</text>
+  <path d="M140 85 L140 155 L205 120 Z" class="edge"/>
+  <text x="147" y="108" font-size="2.6" text-anchor="middle" class="block-title">+</text>
+  <text x="147" y="143" font-size="2.6" text-anchor="middle" class="block-title">−</text>
+  <text x="165" y="80" font-size="2.8" text-anchor="middle" class="block-title">U1 OPA354</text>
+  <text x="165" y="76" font-size="2" text-anchor="middle" class="small">SOT-23-5</text>
+  <line x1="128" y1="105" x2="140" y2="105" class="wire"/>
+  <text x="137" y="102" font-size="2" text-anchor="end" class="small">3 +IN</text>
+  <line x1="128" y1="135" x2="140" y2="135" class="wire"/>
+  <text x="137" y="132" font-size="2" text-anchor="end" class="small">4 −IN</text>
+  <text x="118" y="130" font-size="2.4" text-anchor="end" class="net net-bias">FB</text>
+  <line x1="118" y1="135" x2="128" y2="135" class="bias"/>
+  <line x1="205" y1="120" x2="218" y2="120" class="wire"/>
+  <text x="208" y="117" font-size="2" text-anchor="start" class="small">1 OUT</text>
+  <text x="218" y="108" font-size="2.4" text-anchor="start" class="net net-pwr">OUT_OP</text>
+  <line x1="172" y1="85" x2="172" y2="70" class="pwr-3v3"/>
+  <text x="172" y="67" font-size="2.4" text-anchor="middle" class="net net-3v3">+3V3</text>
+  <text x="175" y="75" font-size="1.9" text-anchor="start" class="small">5 V+</text>
+  <line x1="172" y1="155" x2="172" y2="168" class="gnd"/>
+  <line x1="172" y1="168" x2="172" y2="170.2" class="gnd"/>
+  <line x1="170" y1="170.2" x2="174" y2="170.2" class="gnd"/>
+  <line x1="170.66666666666666" y1="171.28" x2="173.33333333333334" y2="171.28" class="gnd"/>
+  <line x1="171.33333333333334" y1="172.36" x2="172.66666666666666" y2="172.36" class="gnd"/>
+  <text x="175" y="163" font-size="1.9" text-anchor="start" class="small">2 V−</text>
+  <line x1="191.5" y1="73.1" x2="198.5" y2="73.1" class="edge"/>
+  <line x1="191.5" y1="74.9" x2="198.5" y2="74.9" class="edge"/>
+  <line x1="195" y1="70.1" x2="195" y2="73.1" class="edge"/>
+  <line x1="195" y1="74.9" x2="195" y2="77.9" class="edge"/>
+  <text x="199.7" y="74.8" font-size="2.1" text-anchor="start" class="small">C5 100 nF</text>
+  <line x1="195" y1="70" x2="195" y2="67" class="pwr-3v3"/>
+  <line x1="195" y1="67" x2="172" y2="67" class="pwr-3v3"/>
+  <line x1="195" y1="78" x2="195" y2="88" class="gnd"/>
+  <line x1="195" y1="88" x2="195" y2="90.2" class="gnd"/>
+  <line x1="193" y1="90.2" x2="197" y2="90.2" class="gnd"/>
+  <line x1="193.66666666666666" y1="91.28" x2="196.33333333333334" y2="91.28" class="gnd"/>
+  <line x1="194.33333333333334" y1="92.36" x2="195.66666666666666" y2="92.36" class="gnd"/>
+  <text x="202" y="84" font-size="1.9" text-anchor="start" class="small">C6 10 µF en paralelo</text>
+  <rect x="230.3" y="132.5" width="3.4" height="9" rx="0" class="edge"/>
+  <text x="234.89999999999998" y="137.8" font-size="2.1" text-anchor="start" class="small">Rf 100 kΩ</text>
+  <line x1="218" y1="120" x2="232" y2="120" class="pwr"/>
+  <line x1="232" y1="120" x2="232" y2="132.5" class="pwr"/>
+  <line x1="232" y1="141.5" x2="232" y2="152" class="pwr"/>
+  <text x="232" y="155" font-size="2.4" text-anchor="middle" class="net net-bias">FB</text>
+  <rect x="253.3" y="155.5" width="3.4" height="9" rx="0" class="edge"/>
+  <text x="257.9" y="160.8" font-size="2.1" text-anchor="start" class="small">Rg 100 kΩ</text>
+  <line x1="232" y1="152" x2="255" y2="152" class="bias"/>
+  <line x1="255" y1="152" x2="255" y2="155.5" class="bias"/>
+  <line x1="255" y1="164.5" x2="255" y2="172" class="bias"/>
+  <text x="255" y="175" font-size="2.4" text-anchor="middle" class="net net-bias">VBIAS</text>
+  <line x1="218" y1="120" x2="222" y2="120" class="pwr"/>
+  <line x1="227.1" y1="116.5" x2="227.1" y2="123.5" class="edge"/>
+  <line x1="228.9" y1="116.5" x2="228.9" y2="123.5" class="edge"/>
+  <line x1="224.1" y1="120" x2="227.1" y2="120" class="edge"/>
+  <line x1="228.9" y1="120" x2="231.9" y2="120" class="edge"/>
+  <text x="228" y="115.3" font-size="2.1" text-anchor="middle" class="small">C4 220 µF</text>
+  <text x="223" y="116" font-size="2" text-anchor="middle" class="small">+</text>
+  <line x1="231" y1="120" x2="242" y2="120" class="pwr"/>
+  <rect x="244.5" y="118.3" width="9" height="3.4" rx="0" class="edge"/>
+  <text x="249" y="117.1" font-size="2.1" text-anchor="middle" class="small">Rs 47 Ω</text>
+  <line x1="253.5" y1="120" x2="270" y2="120" class="pwr"/>
+  <text x="270" y="114" font-size="2.4" text-anchor="start" class="net net-ltc">BNC_OUT</text>
+  <rect x="268.3" y="127.5" width="3.4" height="9" rx="0" class="edge"/>
+  <text x="272.9" y="132.8" font-size="2.1" text-anchor="start" class="small">Rp 160 Ω</text>
+  <line x1="270" y1="120" x2="270" y2="127.5" class="pwr"/>
+  <line x1="270" y1="136.5" x2="270" y2="142" class="pwr"/>
+  <line x1="270" y1="142" x2="270" y2="144.2" class="gnd"/>
+  <line x1="268" y1="144.2" x2="272" y2="144.2" class="gnd"/>
+  <line x1="268.6666666666667" y1="145.28" x2="271.3333333333333" y2="145.28" class="gnd"/>
+  <line x1="269.3333333333333" y1="146.36" x2="270.6666666666667" y2="146.36" class="gnd"/>
+  <rect x="300" y="95" width="60" height="55" rx="2" class="block"/>
+  <text x="330" y="105" font-size="3.2" text-anchor="middle" class="block-title">BNC</text>
+  <text x="303" y="112" font-size="2" text-anchor="start" class="small">CENTRO</text>
+  <text x="303" y="130" font-size="2" text-anchor="start" class="small">MALLA</text>
+  <line x1="270" y1="120" x2="285" y2="120" class="ltc"/>
+  <line x1="285" y1="120" x2="285" y2="112" class="ltc"/>
+  <line x1="285" y1="112" x2="300" y2="112" class="ltc"/>
+  <text x="286" y="108" font-size="2.4" text-anchor="start" class="net net-ltc">BNC_OUT</text>
+  <line x1="300" y1="130" x2="285" y2="130" class="gnd"/>
+  <line x1="280" y1="130" x2="280" y2="132.2" class="gnd"/>
+  <line x1="278" y1="132.2" x2="282" y2="132.2" class="gnd"/>
+  <line x1="278.6666666666667" y1="133.28" x2="281.3333333333333" y2="133.28" class="gnd"/>
+  <line x1="279.3333333333333" y1="134.36" x2="280.6666666666667" y2="134.36" class="gnd"/>
+  <text x="286" y="126" font-size="2.4" text-anchor="start" class="net net-gnd">GND</text>
+  <text x="240" y="45" font-size="2.4" text-anchor="middle" class="net net-3v3">+3V3</text>
+  <line x1="240" y1="50" x2="240" y2="58" class="pwr-3v3"/>
+  <rect x="238.3" y="58.5" width="3.4" height="9" rx="0" class="edge"/>
+  <text x="242.89999999999998" y="63.8" font-size="2.1" text-anchor="start" class="small">R4 4,7 kΩ</text>
+  <line x1="240" y1="67.5" x2="240" y2="75" class="bias"/>
+  <text x="240" y="78" font-size="2.4" text-anchor="middle" class="net net-bias">VBIAS</text>
+  <rect x="238.3" y="85.5" width="3.4" height="9" rx="0" class="edge"/>
+  <text x="242.89999999999998" y="90.8" font-size="2.1" text-anchor="start" class="small">R5 4,7 kΩ</text>
+  <line x1="240" y1="94.5" x2="240" y2="102" class="bias"/>
+  <line x1="240" y1="102" x2="240" y2="104.2" class="gnd"/>
+  <line x1="238" y1="104.2" x2="242" y2="104.2" class="gnd"/>
+  <line x1="238.66666666666666" y1="105.28" x2="241.33333333333334" y2="105.28" class="gnd"/>
+  <line x1="239.33333333333334" y1="106.36" x2="240.66666666666666" y2="106.36" class="gnd"/>
+  <line x1="258.5" y1="87.1" x2="265.5" y2="87.1" class="edge"/>
+  <line x1="258.5" y1="88.9" x2="265.5" y2="88.9" class="edge"/>
+  <line x1="262" y1="84.1" x2="262" y2="87.1" class="edge"/>
+  <line x1="262" y1="88.9" x2="262" y2="91.9" class="edge"/>
+  <text x="266.7" y="88.8" font-size="2.1" text-anchor="start" class="small">C3 10 µF</text>
+  <text x="266" y="83" font-size="2" text-anchor="middle" class="small">+</text>
+  <line x1="262" y1="80" x2="262" y2="75" class="bias"/>
+  <line x1="262" y1="75" x2="240" y2="75" class="bias"/>
+  <line x1="262" y1="92" x2="262" y2="100" class="gnd"/>
+  <line x1="262" y1="100" x2="262" y2="102.2" class="gnd"/>
+  <line x1="260" y1="102.2" x2="264" y2="102.2" class="gnd"/>
+  <line x1="260.6666666666667" y1="103.28" x2="263.3333333333333" y2="103.28" class="gnd"/>
+  <line x1="261.3333333333333" y1="104.36" x2="262.6666666666667" y2="104.36" class="gnd"/>
+  <text x="25" y="195" font-size="3.4" text-anchor="start" class="block-title">NOTAS</text>
+  <text x="25" y="203" font-size="2" text-anchor="start" class="note">1. U1: OPA354 (SOT-23-5) o LMH6642. Verificar el pinout del encapsulado.</text>
+  <text x="25" y="208" font-size="2" text-anchor="start" class="note">2. Alimentar U1 a 3,3 V; C5 y C6 junto a los pines de alimentación.</text>
+  <text x="25" y="213" font-size="2" text-anchor="start" class="note">3. Nivel: ~1,03 Vpp con 75 Ω y ~1,53 Vpp en alta impedancia.</text>
+  <text x="25" y="218" font-size="2" text-anchor="start" class="note">4. C4 elimina la continua; el centro del BNC queda a 0 V.</text>
+  <text x="25" y="223" font-size="2" text-anchor="start" class="note">5. No montar a la vez la red pasiva y la activa en el mismo BNC.</text>
+  <text x="25" y="228" font-size="2" text-anchor="start" class="note">6. Ajuste fino: Rp 150–180 Ω o R2 3,9–4,7 kΩ.</text>
+  <text x="300" y="170" font-size="3.4" text-anchor="start" class="block-title">BOM</text>
+  <line x1="300" y1="174" x2="405" y2="174" class="edge"/>
+  <text x="302" y="181" font-size="1.9" text-anchor="start" class="small">C1</text>
+  <text x="330" y="181" font-size="1.9" text-anchor="start" class="small">10 µF / 16 V</text>
+  <line x1="300" y1="182.4" x2="405" y2="182.4" class="thin"/>
+  <text x="302" y="185.4" font-size="1.9" text-anchor="start" class="small">R1</text>
+  <text x="330" y="185.4" font-size="1.9" text-anchor="start" class="small">10 kΩ 1 %</text>
+  <line x1="300" y1="186.8" x2="405" y2="186.8" class="thin"/>
+  <text x="302" y="189.8" font-size="1.9" text-anchor="start" class="small">R2</text>
+  <text x="330" y="189.8" font-size="1.9" text-anchor="start" class="small">4,3 kΩ 1 %</text>
+  <line x1="300" y1="191.20000000000002" x2="405" y2="191.20000000000002" class="thin"/>
+  <text x="302" y="194.2" font-size="1.9" text-anchor="start" class="small">C2</text>
+  <text x="330" y="194.2" font-size="1.9" text-anchor="start" class="small">100 µF / 16 V</text>
+  <line x1="300" y1="195.6" x2="405" y2="195.6" class="thin"/>
+  <text x="302" y="198.6" font-size="1.9" text-anchor="start" class="small">R3</text>
+  <text x="330" y="198.6" font-size="1.9" text-anchor="start" class="small">100 kΩ 1 %</text>
+  <line x1="300" y1="200" x2="405" y2="200" class="thin"/>
+  <text x="302" y="203" font-size="1.9" text-anchor="start" class="small">R4, R5</text>
+  <text x="330" y="203" font-size="1.9" text-anchor="start" class="small">4,7 kΩ 1 %</text>
+  <line x1="300" y1="204.4" x2="405" y2="204.4" class="thin"/>
+  <text x="302" y="207.4" font-size="1.9" text-anchor="start" class="small">C3</text>
+  <text x="330" y="207.4" font-size="1.9" text-anchor="start" class="small">10 µF / 16 V</text>
+  <line x1="300" y1="208.8" x2="405" y2="208.8" class="thin"/>
+  <text x="302" y="211.8" font-size="1.9" text-anchor="start" class="small">U1</text>
+  <text x="330" y="211.8" font-size="1.9" text-anchor="start" class="small">OPA354 / LMH6642</text>
+  <line x1="300" y1="213.20000000000002" x2="405" y2="213.20000000000002" class="thin"/>
+  <text x="302" y="216.2" font-size="1.9" text-anchor="start" class="small">Rf, Rg</text>
+  <text x="330" y="216.2" font-size="1.9" text-anchor="start" class="small">100 kΩ 1 %</text>
+  <line x1="300" y1="217.6" x2="405" y2="217.6" class="thin"/>
+  <text x="302" y="220.6" font-size="1.9" text-anchor="start" class="small">C4</text>
+  <text x="330" y="220.6" font-size="1.9" text-anchor="start" class="small">220 µF / 16 V</text>
+  <line x1="300" y1="222" x2="405" y2="222" class="thin"/>
+  <text x="302" y="225" font-size="1.9" text-anchor="start" class="small">Rs</text>
+  <text x="330" y="225" font-size="1.9" text-anchor="start" class="small">47 Ω 1 %</text>
+  <line x1="300" y1="226.4" x2="405" y2="226.4" class="thin"/>
+  <text x="302" y="229.4" font-size="1.9" text-anchor="start" class="small">Rp</text>
+  <text x="330" y="229.4" font-size="1.9" text-anchor="start" class="small">160 Ω 1 %</text>
+  <line x1="300" y1="230.8" x2="405" y2="230.8" class="thin"/>
+  <text x="302" y="233.8" font-size="1.9" text-anchor="start" class="small">C5</text>
+  <text x="330" y="233.8" font-size="1.9" text-anchor="start" class="small">100 nF</text>
+  <line x1="300" y1="235.20000000000002" x2="405" y2="235.20000000000002" class="thin"/>
+  <text x="302" y="238.2" font-size="1.9" text-anchor="start" class="small">C6</text>
+  <text x="330" y="238.2" font-size="1.9" text-anchor="start" class="small">10 µF</text>
+  <rect x="230" y="247" width="180" height="40" rx="0" class="edge"/>
+  <line x1="230" y1="257" x2="410" y2="257" class="edge"/>
+  <line x1="230" y1="267" x2="410" y2="267" class="edge"/>
+  <line x1="230" y1="277" x2="410" y2="277" class="edge"/>
+  <line x1="340" y1="247" x2="340" y2="287" class="edge"/>
+  <line x1="370" y1="257" x2="370" y2="287" class="edge"/>
+  <text x="234" y="254" font-size="4" text-anchor="start" class="title">TIMECODE BOX · BNC ACTIVA</text>
+  <text x="336" y="254" font-size="2.6" text-anchor="end" class="small">TCB-ELE-002</text>
+  <text x="234" y="264" font-size="2.2" text-anchor="start" class="small">Hoja 2/2 · Driver BNC 75 Ω</text>
+  <text x="342" y="264" font-size="2.2" text-anchor="start" class="small">Rev: A</text>
+  <text x="234" y="274" font-size="2.2" text-anchor="start" class="small">Escala: N/A · mm</text>
+  <text x="372" y="264" font-size="2" text-anchor="start" class="small">Fecha: 2026-12-06</text>
+  <text x="342" y="274" font-size="2.2" text-anchor="start" class="small">Hoja 2/2</text>
+  <text x="234" y="284" font-size="2.2" text-anchor="start" class="small">Diseño: Timecode Box DIY</text>
+  <text x="372" y="284" font-size="2" text-anchor="start" class="small">U1: 3,3 V</text>
+</svg>
