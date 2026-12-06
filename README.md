@@ -23,6 +23,7 @@ documentación. La única validación pendiente es con hardware físico real.
 - [Flujo de trabajo en rodaje](#flujo-de-trabajo-en-rodaje)
 - [Calibración del nivel LTC](#calibración-del-nivel-ltc)
 - [Solución de problemas](#solución-de-problemas)
+- [Renders conceptuales](#renders-conceptuales)
 - [Validación realizada](#validación-realizada)
 - [Licencia](#licencia)
 
@@ -794,6 +795,28 @@ para reajustar.
 - Instalar la PWA por HTTPS en la tablet Android y probar el escaneo BLE real.
 - Calibrar el nivel de salida con la cámara/grabadora definitiva.
 - Montar y validar la variante BNC (pasiva y activa 75 Ω) con el equipo real.
+
+---
+
+## Renders conceptuales
+
+Imágenes orientativas del montaje. No son un plano mecánico ni un diseño CAD
+definitivo; sirven para visualizar el reparto de componentes y el aspecto final.
+
+### Vista exterior
+
+![Vista exterior del Timecode Box](docs/montaje-exterior.jpg)
+
+### Vista explosionada
+
+![Vista explosionada con los componentes internos](docs/montaje-explosionado.jpg)
+
+### Esquema de reparto interno
+
+![Esquema del reparto interno y pila de montaje](docs/montaje-esquema.png)
+
+El esquema también está disponible como SVG editable en
+[`docs/montaje-esquema.svg`](docs/montaje-esquema.svg).
 
 ---
 
